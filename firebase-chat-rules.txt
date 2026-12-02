@@ -57,3 +57,61 @@ says it can't find a username that exists, add this too:
     }
 
 (If you already have a "match /usernames/{name}" block, leave yours as is.)
+
+
+QUORVYN LIVE CHAT (#everyone): MORE RULES TO ADD
+================================================
+
+#everyone (the public live chat), slow mode and message reports need these rules.
+Add them the same way as above (Firestore Database > Rules, paste right AFTER
+"match /databases/{database}/documents {", then Publish).
+
+BEFORE YOU PASTE: replace PASTE_YOUR_USER_ID with your own user ID. Find it in
+Quorvyn: sign in > your name > Profile (it's the long code near the bottom).
+That's what lets you, and only you, delete anyone's message and see reports.
+
+--------------------------------------------------------------------------
+    // ---- Quorvyn live chat: #everyone, slow mode and reports ----
+    function qvAdmin() {
+      return request.auth != null && request.auth.uid == "PASTE_YOUR_USER_ID";
+    }
+    match /public/{channel}/messages/{msgId} {
+      // Any signed-in member can read #everyone
+      allow read: if request.auth != null;
+      // Post: signed in, not banned, under your own username, max 500 characters,
+      // and only together with a slow-mode stamp (one message every 5 seconds)
+      allow create: if request.auth != null
+        && channel == "everyone"
+        && !exists(/databases/$(database)/documents/banned/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['uid', 'username', 'text', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.username is string
+        && get(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.at == request.time
+        && getAfter(/databases/$(database)/documents/slow/$(request.auth.uid)).data.at == request.time;
+      // Delete your own message; the admin can delete any message
+      allow delete: if request.auth != null
+        && (resource.data.uid == request.auth.uid || qvAdmin());
+    }
+    // Slow mode: your "last posted" time can only move forward 5+ seconds at a time
+    match /slow/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time
+        && (resource == null || request.time > resource.data.at + duration.value(5, 's'));
+    }
+    // Reports: anyone signed in can report; only the admin can read and clear them
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 600
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() <= 200;
+      allow read, delete: if qvAdmin();
+    }
+--------------------------------------------------------------------------

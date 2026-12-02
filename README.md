@@ -36,3 +36,9 @@ People sign up with a name, a username and a password, and stay signed in on tha
 Behind the scenes a username becomes the private login address `username@quorvyn.invalid` (`.invalid` can never be a real domain, so no email can ever reach it).
 Older accounts made with a real email still sign in by typing their email. Username accounts can't reset a forgotten password, and their username can't be changed because it's their login.
 
+### Chat (💬): #everyone, group chats and DMs
+
+A Discord-style chat: a sidebar with **#everyone** (a live public chat for all signed-in members), group chats (up to 20 people) and DMs.
+Safety for #everyone: 5-second slow mode and 500-character messages (enforced by Firebase rules), banned users can't post, nobody can post under someone else's username, 🚩 report, 🚫 block (hides that person on your device), and the admin can delete any message and handle reports in the admin panel.
+#everyone, slow mode and reports need the extra rules at the bottom of `firebase-chat-rules.txt` (with your user ID filled in).
+

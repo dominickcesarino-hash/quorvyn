@@ -597,6 +597,20 @@
   .room.unread b{color:#fff} .room.unread small{color:var(--text); font-weight:600}
   .room.unread:after{content:""; width:9px; height:9px; border-radius:50%; background:var(--pink); flex:none}
   .mnote{font-size:11.5px; color:var(--dim); line-height:1.5; margin-top:10px}
+  .rsec{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin:14px 10px 4px}
+  .rsec:first-child{margin-top:2px}
+  .rava.pub{background:linear-gradient(135deg,var(--peach),var(--pink)); font-size:19px}
+  .macts{position:absolute; top:50%; transform:translateY(-50%); right:-6px; translate:100% 0; display:flex; gap:2px; opacity:0; transition:opacity .15s}
+  .mrow.mine .macts{right:auto; left:-6px; translate:-100% 0}
+  .mrow:hover .macts,.macts:focus-within{opacity:1}
+  .macts button{background:rgba(26,21,42,.9); border:1px solid var(--line); color:var(--muted); font-size:12px; padding:3px 7px; border-radius:8px; cursor:pointer}
+  .macts button:hover{color:#fff}
+  .mwho .mtime{color:var(--dim); margin-left:6px; font-size:10.5px}
+  .slownote{font-size:12px; color:var(--peach); padding:6px 16px 0}
+  .rep{border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:8px 0; font-size:13.5px}
+  .rep q{display:block; margin:4px 0 8px; color:var(--text); quotes:none; white-space:pre-wrap; word-wrap:break-word}
+  .rep small{color:var(--dim)}
+  .rep .row2{margin-top:6px}
   .mmain{overflow:hidden}
   .roomempty{margin:auto; text-align:center; color:var(--muted); font-size:14px}
   .roomempty div{font-size:40px; margin-bottom:8px}
@@ -627,6 +641,9 @@
     .msgp:not(.inroom) .mmain{display:none}
     .roomback{display:inline-block}
     .mdel{opacity:.6}
+    .macts{position:static; translate:none; transform:none; opacity:1; margin-top:4px; display:none}
+    .mrow.sel .macts{display:flex}
+    .mrow.mine .macts{translate:none}
   }
   :root[data-theme="light"] .msgp{background:rgba(246,243,255,.9)}
   :root[data-theme="light"] :is(.mside,.mmain){background:rgba(255,255,255,.85)}
@@ -650,7 +667,7 @@
 </nav>
 <nav class="navR">
   <button class="clock" id="clock" type="button" title="Focus timer" aria-label="Current time. Open focus timer"></button>
-  <button class="navic msgb" id="msgBtn" title="Messages" aria-label="Messages" hidden>💬</button>
+  <button class="navic msgb" id="msgBtn" title="Chat: #everyone, groups and DMs" aria-label="Chat">💬</button>
   <button class="navic" id="searchBtn" title="Search the web" aria-label="Search the web">🔎</button>
   <button class="navic" id="toolsBtn" title="Study tools" aria-label="Study tools" aria-expanded="false">🧰</button>
   <button class="navic" id="helpBtn" title="Help and tour" aria-label="Help and tour">?</button>
@@ -895,7 +912,7 @@
     <div class="hsec"><b>📷 Homework help</b><p>Tap the camera button in the message bar to add a photo of a problem. With <i>Hints, not answers</i> on, Quorvyn walks you through it step by step instead of just giving the answer. You can turn hints mode on for every chat from the 🧰 menu.</p></div>
     <div class="hsec"><b>⏱ Focus timer and 🔥 streaks</b><p>Tap the clock (top right) to start a focus timer (25 minutes of work, then a 5 minute break). The <i>Today</i> card shows your study streak, focus sessions and what's due.</p></div>
     <div class="hsec"><b>🎨 Themes and ⌨ shortcuts</b><p>Pick Aurora, Ocean, Sunset, Forest or Light from <i>🎨 Theme</i>. Press <i>Ctrl + K</i> for a new chat, <i>/</i> to jump to the message box, and <i>Ctrl + /</i> to see all shortcuts.</p></div>
-    <div class="hsec"><b>💬 Messages and group chats</b><p>When you're signed in with a @username, tap 💬 (top right) to message friends by their @username or make a group chat (up to 20 people). Type <i>@quorvyn</i> in any chat and Quorvyn joins in to answer. Only the people in a chat can see it.</p></div>
+    <div class="hsec"><b>💬 Chat</b><p>Tap 💬 (top right) for <b>#everyone</b>, a live chat with all Quorvyn members, plus group chats (up to 20 people) and DMs by @username. Type <i>@quorvyn</i> in a group or DM and Quorvyn joins in. Use 🚩 to report a message and 🚫 to block someone. Only the people in a group or DM can see it; #everyone is public to members.</p></div>
     <div class="hsec"><b>🧮 Instant math and conversions</b><p>Type things like <i>15% of 80</i>, <i>(12+8)*3</i>, <i>5 miles in km</i> or <i>72 f to c</i> and get the answer right away, no waiting.</p></div>
     <div class="hsec"><b>✍️ Writing helper, 🌍 translator and ⏳ countdowns</b><p>From 🧰: paste text to fix grammar, shorten it, make it formal or casual, or turn it into bullet points. <i>Translate a conversation</i> lets you talk with someone in another language, out loud. <i>Countdowns</i> show the days until birthdays, breaks or trips on your home screen.</p></div>
     <div class="hsec"><b>🔊 Read replies aloud</b><p>Turn it on from your name menu (or the 🔊 button if you're not signed in) and every reply is read out loud.</p></div>
@@ -1092,7 +1109,7 @@
 <div class="msgp" id="msgP" role="dialog" aria-label="Messages">
   <div class="mwrap">
     <aside class="mside">
-      <div class="mhead2"><h2>💬 Messages</h2><button class="abtn" id="msgClose" type="button">Close</button></div>
+      <div class="mhead2"><h2>💬 Chat</h2><button class="abtn" id="msgClose" type="button">Close</button></div>
       <div class="needuser" id="needUser" hidden>Pick a @username so friends can find you. <button class="linkish" id="needUserBtn" type="button">Set it up →</button></div>
       <div class="mnew"><button type="button" class="abtn" id="nmBtn">✉️ New message</button><button type="button" class="abtn" id="ngBtn">👥 New group</button></div>
       <div class="newbox" id="newBox" hidden>
@@ -1102,7 +1119,8 @@
         <div class="msgline" id="newBoxMsg"></div>
       </div>
       <div class="rooms" id="roomList"></div>
-      <div class="mnote">Only the people in a conversation can see it. Type <b>@quorvyn</b> in any chat to ask Quorvyn. Be kind, and never share passwords or personal info.</div>
+      <div class="mnote"><b>#everyone</b> is public to all Quorvyn members. Groups and DMs are only seen by the people in them. Type <b>@quorvyn</b> in a group or DM to ask Quorvyn. Be kind, and never share passwords, your address or other personal info.</div>
+      <div class="mnote" id="blockedNote" hidden></div>
     </aside>
     <section class="mmain">
       <div class="roomempty" id="roomEmpty"><div>💬</div>Pick a conversation, or start a new one.</div>
@@ -1114,6 +1132,7 @@
           <button type="button" class="abtn" id="roomLeave" hidden>Leave</button>
         </div>
         <div class="roommsgs" id="roomMsgs"></div>
+        <div class="slownote" id="slowNote" hidden></div>
         <form class="roomform" id="roomForm"><textarea id="roomIn" rows="1" maxlength="4000" placeholder="Message…"></textarea><button class="send" type="submit" aria-label="Send">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
       </div>
@@ -1170,6 +1189,9 @@
         <div class="note">While paused, nobody can chat (including you). The admin page still works.</div>
         <div class="amsg" id="aPauseMsgOut"></div></div>
     </div>
+    <div class="apanel"><h3>🚩 Reports from #everyone, groups and DMs</h3>
+      <div id="aReports"><div class="note">Loading…</div></div>
+      <div class="amsg" id="aReportsMsg"></div></div>
     <div class="apanel"><h3>👥 Users</h3>
       <div class="twrap"><table class="utable"><thead><tr><th>User</th><th>Joined</th><th>Last active</th><th>Messages</th><th></th></tr></thead><tbody id="aUsers"></tbody></table></div>
       <div class="note">For privacy, you only see usernames and activity, never anyone's chats or "remember" notes. Banning stops someone from using their account.</div>
@@ -2222,6 +2244,7 @@
     try { (await getDocs(collection(fb.db, "daily"))).docs.forEach(d => days[d.id] = d.data().messages || 0); } catch (e) { console.error(e); }
     try { (await getDocs(collection(fb.db, "banned"))).docs.forEach(d => bans.add(d.id)); } catch (e) { console.error(e); }
     await loadSiteCfg(); await loadOGQuiet();
+    loadReports(bans);
     const um = $("aUsersMsg");
     if (problems.length) { um.textContent = "⚠ " + problems.join(" ") + " Check that the newest Firebase rules are published."; um.className = "amsg bad"; }
     else if (um.classList.contains("bad")) { um.textContent = ""; um.className = "amsg"; }
@@ -2295,6 +2318,33 @@
       m.textContent = isBanned ? `${name} is unbanned.` : `${name} is banned.`; m.className = "amsg good";
       loadAdmin();
     } catch (e) { console.error(e); m.textContent = "Couldn't do that. Check your Firebase rules."; m.className = "amsg bad"; }
+  }
+  // Reported chat messages: delete the message (#everyone only), ban the person, or dismiss
+  async function loadReports(bans){
+    const box = $("aReports"), out = $("aReportsMsg"), { collection, getDocs, query, orderBy, limit, doc, deleteDoc, setDoc, serverTimestamp } = fb.F;
+    let reps = [];
+    try { reps = (await getDocs(query(collection(fb.db, "reports"), orderBy("at", "desc"), limit(50)))).docs.map(d => ({ id: d.id, ...d.data() })); }
+    catch (e) { box.innerHTML = ""; box.append(el("div", { class: "note" }, "Couldn't load reports. Add the #everyone rules from firebase-chat-rules.txt (with your user ID) in Firebase.")); return; }
+    box.innerHTML = "";
+    if (!reps.length) { box.append(el("div", { class: "note" }, "No reports. 🎉")); return; }
+    const say = (t, good) => { out.textContent = t; out.className = "amsg " + (good ? "good" : "bad"); };
+    reps.forEach(r => {
+      const card = el("div", { class: "rep" });
+      const when = r.at && r.at.toDate ? r.at.toDate().toLocaleString() : "";
+      card.append(el("b", null, "@" + (r.username || "someone")), el("small", null, ` in ${r.where === "everyone" ? "#everyone" : r.where === "group" ? "a group chat" : "a DM"} · reported by @${r.byUsername || "someone"} · ${when}`));
+      card.append(el("q", null, r.text || "(no text)"));
+      if (r.reason) card.append(el("small", null, "Reason: " + r.reason));
+      const row = el("div", { class: "row2" }), btn = (t, fn, white) => { const b = el("button", { type: "button", class: "abtn" + (white ? " white" : "") }, t); b.onclick = fn; row.append(b); };
+      if (r.where === "everyone" && r.msgId) btn("🗑 Delete message", async () => {
+        try { await deleteDoc(doc(fb.db, "public", "everyone", "messages", r.msgId)); await deleteDoc(doc(fb.db, "reports", r.id)); say("Message deleted.", true); loadReports(bans); } catch (e) { say("Couldn't delete it (maybe it's already gone)."); }
+      }, true);
+      if (r.uid) btn(bans && bans.has(r.uid) ? "Already banned" : "🚫 Ban @" + (r.username || "user"), async () => {
+        if (!confirm(`Ban @${r.username || "this user"}? They won't be able to use their account.`)) return;
+        try { await setDoc(doc(fb.db, "banned", r.uid), { username: r.username || "", at: serverTimestamp() }); await deleteDoc(doc(fb.db, "reports", r.id)); say(`@${r.username || "user"} is banned.`, true); loadAdmin(); } catch (e) { say("Couldn't ban. Check your Firebase rules."); }
+      });
+      btn("Dismiss", async () => { try { await deleteDoc(doc(fb.db, "reports", r.id)); card.remove(); } catch { say("Couldn't dismiss."); } });
+      card.append(row); box.append(card);
+    });
   }
   async function toggleOG(u, has){
     const m = $("aUsersMsg"), name = u.username ? "@" + u.username : "this user";
@@ -3745,12 +3795,32 @@
   // ---------- Messages: direct messages + group chats ----------
   const msgP = $("msgP"), msgBtn = $("msgBtn");
   let rooms = [], roomsUnsub = null, msgsUnsub = null, curRoom = null, curMsgs = [], roomsReady = false, chatStart = 0;
+  // #everyone: one live public channel for every signed-in member (see firebase-chat-rules.txt)
+  const EVERYONE = { id: "everyone", type: "public", name: "everyone", members: [] };
+  const PUB_MAX = 500, SLOW_SECS = 5;
+  let pubUnsub = null, pubLatest = null, lastPubPost = 0;
+  const isPub = r => r && r.type === "public";
+  const msgCol = r => isPub(r) ? fb.F.collection(fb.db, "public", "everyone", "messages") : fb.F.collection(fb.db, "rooms", r.id, "messages");
+  const msgRef = (r, id) => isPub(r) ? fb.F.doc(fb.db, "public", "everyone", "messages", id) : fb.F.doc(fb.db, "rooms", r.id, "messages", id);
+  // Blocking hides someone's messages on this device (in #everyone and groups) and hides DMs from them
+  const blockedList = () => { try { return JSON.parse(localStorage.getItem("qv-blocked") || "[]"); } catch { return []; } };
+  const isBlocked = uid => blockedList().some(b => b.uid === uid);
+  function setBlocked(list){ try { localStorage.setItem("qv-blocked", JSON.stringify(list)); } catch {} drawBlocked(); if (curRoom) drawMsgs(); drawRooms(); }
+  function drawBlocked(){
+    const note = $("blockedNote"), list = blockedList(); note.hidden = !list.length; note.innerHTML = "";
+    if (!list.length) return;
+    note.append("Blocked: ");
+    list.forEach((b, i) => { const x = el("button", { type: "button", class: "linkish" }, "@" + (b.username || "someone") + " (unblock)"); x.onclick = () => setBlocked(blockedList().filter(y => y.uid !== b.uid)); note.append(x); if (i < list.length - 1) note.append(" · "); });
+  }
   const tsMs = t => t && t.toMillis ? t.toMillis() : (typeof t === "number" ? t : 0);
   const readKey = id => "qv-read-" + id;
   const lastRead = id => { try { return Number(localStorage.getItem(readKey(id)) || 0); } catch { return 0; } };
-  const markRead = r => { try { localStorage.setItem(readKey(r.id), String(Math.max(Date.now(), tsMs(r.updatedAt)))); } catch {} };
-  const isUnread = r => r.lastBy && user && r.lastBy !== user.uid && tsMs(r.updatedAt) > lastRead(r.id) && !(curRoom && curRoom.id === r.id && msgP.classList.contains("open"));
+  const markRead = r => { try { localStorage.setItem(readKey(r.id), String(Math.max(Date.now(), tsMs(isPub(r) ? pubLatest && pubLatest.at : r.updatedAt)))); } catch {} };
+  const isUnread = r => isPub(r)
+    ? !!(pubLatest && user && pubLatest.uid !== user.uid && !isBlocked(pubLatest.uid) && tsMs(pubLatest.at) > lastRead("everyone") && !(curRoom && isPub(curRoom) && msgP.classList.contains("open")))
+    : !!(r.lastBy && user && r.lastBy !== user.uid && tsMs(r.updatedAt) > lastRead(r.id) && !(curRoom && curRoom.id === r.id && msgP.classList.contains("open")));
   function roomTitle(r){
+    if (isPub(r)) return "# everyone";
     if (r.type === "group") return r.name || "Group chat";
     const other = (r.members || []).find(u => u !== (user && user.uid));
     const info = (r.memberInfo || {})[other] || {};
@@ -3760,13 +3830,16 @@
   function chatErr(e){
     console.warn("messages", e);
     const denied = e && /permission/i.test(e.code || e.message || "");
-    return denied ? "Messaging isn't switched on yet. The site owner needs to add the chat rules in Firebase (see firebase-chat-rules.txt)." : "Couldn't reach messages. Check your connection and try again.";
+    return denied ? "That isn't allowed. (If this keeps happening: you may be posting too fast, be banned, or the site owner still needs to add the chat rules from firebase-chat-rules.txt.)" : "Couldn't reach messages. Check your connection and try again.";
   }
   function chatLogin(){
     chatLogout();
     if (!user || !fb) return;
-    msgBtn.hidden = false; chatStart = Date.now();
-    const { collection, query, where, onSnapshot } = fb.F;
+    chatStart = Date.now(); drawBlocked();
+    const { collection, query, where, onSnapshot, orderBy, limit } = fb.F;
+    pubUnsub = onSnapshot(query(collection(fb.db, "public", "everyone", "messages"), orderBy("at", "desc"), limit(1)), snap => {
+      const d = snap.docs[0]; pubLatest = d ? d.data() : null; drawRooms();
+    }, () => {});
     roomsUnsub = onSnapshot(query(collection(fb.db, "rooms"), where("members", "array-contains", user.uid)), snap => {
       const before = new Map(rooms.map(r => [r.id, tsMs(r.updatedAt)]));
       rooms = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tsMs(b.updatedAt) - tsMs(a.updatedAt));
@@ -3784,32 +3857,42 @@
     }, e => { $("roomList").innerHTML = ""; $("roomList").append(el("div", { class: "empty" }, chatErr(e))); });
   }
   function chatLogout(){
-    if (roomsUnsub) roomsUnsub(); if (msgsUnsub) msgsUnsub();
-    roomsUnsub = msgsUnsub = null; rooms = []; curRoom = null; curMsgs = []; roomsReady = false;
-    msgBtn.hidden = true; msgBtn.classList.remove("has-unread"); msgP.classList.remove("open");
+    if (roomsUnsub) roomsUnsub(); if (msgsUnsub) msgsUnsub(); if (pubUnsub) pubUnsub();
+    roomsUnsub = msgsUnsub = pubUnsub = null; rooms = []; curRoom = null; curMsgs = []; roomsReady = false; pubLatest = null;
+    msgBtn.classList.remove("has-unread"); msgP.classList.remove("open", "inroom");
   }
   function drawRooms(){
     const list = $("roomList"); list.innerHTML = "";
-    const unread = rooms.filter(isUnread).length;
+    const visible = rooms.filter(r => !(r.type === "dm" && (r.members || []).some(u => u !== (user && user.uid) && isBlocked(u))));
+    const unread = visible.filter(isUnread).length + (isUnread(EVERYONE) ? 1 : 0);
     msgBtn.classList.toggle("has-unread", unread > 0);
-    msgBtn.title = unread ? `Messages (${unread} unread)` : "Messages";
-    if (!rooms.length) { list.append(el("div", { class: "empty" }, "No conversations yet. Start one with ✉️ New message or 👥 New group.")); return; }
-    rooms.forEach(r => {
+    msgBtn.title = unread ? `Chat (${unread} unread)` : "Chat: #everyone, groups and DMs";
+    const section = t => list.append(el("div", { class: "rsec" }, t));
+    const groups = visible.filter(r => r.type === "group"), dms = visible.filter(r => r.type !== "group");
+    section("Channels");
+    [EVERYONE].concat(groups.length ? [{ sec: "Group chats" }] : [], groups, [{ sec: "Direct messages" }], dms).forEach(r => {
+      if (r.sec) { section(r.sec); return; }
       const row = el("button", { type: "button", class: "room" + (curRoom && curRoom.id === r.id ? " active" : "") + (isUnread(r) ? " unread" : "") });
       const t = roomTitle(r);
-      row.append(el("span", { class: "rava" + (r.type === "group" ? " grp" : "") }, r.type === "group" ? "👥" : (t.replace("@", "")[0] || "?").toUpperCase()));
-      const info = el("span", { class: "rinfo" }); info.append(el("b", null, t), el("small", null, r.lastText || (r.type === "group" ? `${(r.members || []).length} members` : "Say hi 👋")));
+      row.append(el("span", { class: "rava" + (r.type === "group" ? " grp" : isPub(r) ? " pub" : "") }, isPub(r) ? "#" : r.type === "group" ? "👥" : (t.replace("@", "")[0] || "?").toUpperCase()));
+      const sub = isPub(r) ? (pubLatest ? "@" + (pubLatest.username || "someone") + ": " + String(pubLatest.text || "").slice(0, 60) : "Live chat with everyone on Quorvyn")
+        : (r.lastText || (r.type === "group" ? `${(r.members || []).length} members` : "Say hi 👋"));
+      const info = el("span", { class: "rinfo" }); info.append(el("b", null, t), el("small", null, sub));
       row.append(info);
       row.onclick = () => openRoom(r);
       list.append(row);
     });
+    if (!dms.length) list.append(el("div", { class: "empty" }, "No DMs yet. Tap ✉️ New message to start one."));
   }
   function drawRoomHead(){
     const r = curRoom; if (!r) return;
     $("roomTitle").textContent = roomTitle(r);
     const names = (r.members || []).map(u => u === user.uid ? "you" : "@" + (((r.memberInfo || {})[u] || {}).username || "…"));
-    $("roomSub").textContent = r.type === "group" ? names.join(", ") : "Direct message · type @quorvyn to ask Quorvyn";
+    $("roomSub").textContent = isPub(r) ? `Live chat with everyone on Quorvyn · be kind · ${SLOW_SECS}-second slow mode`
+      : r.type === "group" ? names.join(", ") : "Direct message · type @quorvyn to ask Quorvyn";
     $("roomAdd").hidden = $("roomLeave").hidden = r.type !== "group";
+    $("roomIn").maxLength = isPub(r) ? PUB_MAX : 4000;
+    $("roomIn").placeholder = isPub(r) ? "Message #everyone…" : "Message…";
   }
   function openRoom(r){
     if (msgsUnsub) msgsUnsub();
@@ -3817,45 +3900,69 @@
     msgP.classList.add("inroom"); $("roomPane").hidden = false; $("roomEmpty").hidden = true;
     drawRoomHead(); drawRooms();
     $("roomMsgs").innerHTML = ""; $("roomMsgs").append(el("div", { class: "empty" }, "Loading…"));
-    const { collection, query, orderBy, limit, onSnapshot } = fb.F;
-    msgsUnsub = onSnapshot(query(collection(fb.db, "rooms", r.id, "messages"), orderBy("at", "desc"), limit(100)), snap => {
+    const { query, orderBy, limit, onSnapshot } = fb.F;
+    msgsUnsub = onSnapshot(query(msgCol(r), orderBy("at", "desc"), limit(100)), snap => {
       curMsgs = snap.docs.map(d => ({ id: d.id, ...d.data() })).reverse();
       drawMsgs(); markRead(curRoom); drawRooms();
     }, e => { $("roomMsgs").innerHTML = ""; $("roomMsgs").append(el("div", { class: "empty" }, chatErr(e))); });
     setTimeout(() => $("roomIn").focus(), 50);
     // keep my name card in the room up to date
+    if (isPub(r)) return;
     const mi = (r.memberInfo || {})[user.uid] || {};
     if (mi.username !== profile.username) fb.F.updateDoc(fb.F.doc(fb.db, "rooms", r.id), { ["memberInfo." + user.uid]: myInfo() }).catch(() => {});
   }
   function drawMsgs(){
     const box = $("roomMsgs"), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
     box.innerHTML = "";
-    if (!curMsgs.length) box.append(el("div", { class: "empty" }, curRoom.type === "group" ? "No messages yet. Say hi! Tip: type @quorvyn to ask Quorvyn something in the group." : "No messages yet. Say hi 👋"));
+    const shown = curMsgs.filter(m => m.ai || !isBlocked(m.uid));
+    if (!shown.length) box.append(el("div", { class: "empty" }, isPub(curRoom) ? "Nobody's said anything yet. Say hi to everyone 👋" : curRoom.type === "group" ? "No messages yet. Say hi! Tip: type @quorvyn to ask Quorvyn something in the group." : "No messages yet. Say hi 👋"));
     let lastDay = "";
-    curMsgs.forEach((m, k) => {
+    shown.forEach((m, k) => {
       const t = m.at && m.at.toDate ? m.at.toDate() : new Date();
       const day = t.toDateString();
       if (day !== lastDay) { box.append(el("div", { class: "mday" }, t.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }))); lastDay = day; }
-      const mine = m.uid === user.uid && !m.ai, prev = curMsgs[k - 1];
+      const mine = m.uid === user.uid && !m.ai, prev = shown[k - 1];
       const sameAsPrev = prev && prev.uid === m.uid && !!prev.ai === !!m.ai && (tsMs(m.at) - tsMs(prev.at) < 5 * 60e3);
       const row = el("div", { class: "mrow" + (mine ? " mine" : "") + (m.ai ? " bot" : "") });
-      if (!sameAsPrev && !mine) row.append(el("div", { class: "mwho" }, m.ai ? `Quorvyn ✨${m.askedBy ? " · asked by @" + m.askedBy : ""}` : "@" + (m.username || "someone")));
+      if (!sameAsPrev && !mine) { const who = el("div", { class: "mwho" }, m.ai ? `Quorvyn ✨${m.askedBy ? " · asked by @" + m.askedBy : ""}` : "@" + (m.username || "someone")); who.append(el("span", { class: "mtime" }, t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))); row.append(who); }
       const bub = el("div", { class: "mbub" });
       if (m.ai) bub.innerHTML = md(String(m.text || "")); else bub.textContent = m.text;
       bub.title = t.toLocaleString();
       row.append(bub);
-      if (m.uid === user.uid) {
-        const del = el("button", { type: "button", class: "mdel", title: "Delete message", "aria-label": "Delete message" }, "×");
-        del.onclick = () => { if (confirm("Delete this message for everyone?")) fb.F.deleteDoc(fb.F.doc(fb.db, "rooms", curRoom.id, "messages", m.id)).catch(e => toast(chatErr(e))); };
-        row.append(del);
+      const acts = el("div", { class: "macts" }), room = curRoom;
+      const act = (label, title, fn) => { const b = el("button", { type: "button", title, "aria-label": title }, label); b.onclick = fn; acts.append(b); };
+      if (m.uid === user.uid || (isPub(room) && isAdmin)) act("🗑", m.uid === user.uid ? "Delete message" : "Delete (admin)", () => {
+        if (confirm("Delete this message for everyone?")) fb.F.deleteDoc(msgRef(room, m.id)).catch(e => toast(chatErr(e)));
+      });
+      if (!mine && !m.ai) {
+        act("🚩", "Report message", () => reportMsg(room, m));
+        act("🚫", "Block @" + (m.username || "someone"), () => {
+          if (!confirm(`Block @${m.username || "this person"}? You won't see their messages or DMs on this device. You can unblock them in the chat sidebar.`)) return;
+          setBlocked(blockedList().concat([{ uid: m.uid, username: m.username || "" }]));
+          toast("Blocked @" + (m.username || "them"));
+        });
+      }
+      if (acts.childNodes.length) {
+        row.append(acts);
+        // On phones the buttons appear when you tap a message
+        bub.addEventListener("click", () => { if (window.innerWidth > 760) return; const was = row.classList.contains("sel"); box.querySelectorAll(".mrow.sel").forEach(x => x.classList.remove("sel")); row.classList.toggle("sel", !was); });
       }
       box.append(row);
     });
+    if (isPub(curRoom) && shown.length) { const L = shown[shown.length - 1]; if (!pubLatest || tsMs(L.at) >= tsMs(pubLatest.at)) pubLatest = L; markRead(curRoom); }
     if (atBottom || box.dataset.room !== curRoom.id) box.scrollTop = box.scrollHeight;
     box.dataset.room = curRoom.id;
   }
   async function postMsg(room, data, preview){
     const { collection, addDoc, updateDoc, doc, serverTimestamp } = fb.F;
+    if (isPub(room)) {
+      // #everyone: the message and a "last posted" stamp are written together, so Firebase can enforce slow mode
+      const b = fb.F.writeBatch(fb.db), ref = doc(collection(fb.db, "public", "everyone", "messages"));
+      b.set(ref, { uid: user.uid, username: profile.username || "", text: String(data.text).slice(0, PUB_MAX), at: serverTimestamp() });
+      b.set(doc(fb.db, "slow", user.uid), { at: serverTimestamp() });
+      await b.commit(); lastPubPost = Date.now();
+      return;
+    }
     await addDoc(collection(fb.db, "rooms", room.id, "messages"), { uid: user.uid, username: profile.username || "", at: serverTimestamp(), ...data });
     updateDoc(doc(fb.db, "rooms", room.id), { lastText: preview.replace(/[*_`#>]+/g, "").replace(/\s+/g, " ").slice(0, 90), lastBy: user.uid, updatedAt: serverTimestamp(), ["memberInfo." + user.uid]: myInfo() }).catch(() => {});
   }
@@ -3863,11 +3970,35 @@
     e.preventDefault();
     const text = $("roomIn").value.trim(); if (!text || !curRoom) return;
     if (!profile.username) { toast("Pick a username in your profile first."); return; }
-    const room = curRoom; $("roomIn").value = ""; $("roomIn").style.height = "auto";
-    try { await postMsg(room, { text: text.slice(0, 4000) }, text); markStudied(); }
+    const room = curRoom;
+    if (isPub(room)) {
+      const wait = Math.ceil((lastPubPost + SLOW_SECS * 1000 - Date.now()) / 1000);
+      if (wait > 0) { slowTick(wait); return; }
+      if (text.length > PUB_MAX) { toast(`Messages in #everyone can be up to ${PUB_MAX} characters.`); return; }
+    }
+    $("roomIn").value = ""; $("roomIn").style.height = "auto";
+    try { await postMsg(room, { text: text.slice(0, 4000) }, text); markStudied(); if (isPub(room)) slowTick(SLOW_SECS); }
     catch (err) { $("roomIn").value = text; toast(chatErr(err)); return; }
-    if (/@quorvyn\b/i.test(text)) askQuorvynInRoom(room, text);
+    if (/@quorvyn\b/i.test(text)) { if (isPub(room)) toast("Quorvyn answers in groups and DMs, not in #everyone."); else askQuorvynInRoom(room, text); }
   });
+  let slowTimer = null;
+  function slowTick(n){
+    clearInterval(slowTimer); const note = $("slowNote");
+    const show = () => { if (n <= 0 || !curRoom || !isPub(curRoom)) { note.hidden = true; clearInterval(slowTimer); return; } note.hidden = false; note.textContent = `🐢 Slow mode: you can send again in ${n}s`; n--; };
+    show(); slowTimer = setInterval(show, 1000);
+  }
+  async function reportMsg(room, m){
+    const why = prompt(`Report this message from @${m.username || "someone"}? Add a reason (optional):`, "");
+    if (why === null) return;
+    try {
+      await fb.F.addDoc(fb.F.collection(fb.db, "reports"), {
+        by: user.uid, byUsername: profile.username || "", reason: String(why).slice(0, 200),
+        where: isPub(room) ? "everyone" : room.type, roomId: isPub(room) ? "everyone" : room.id, msgId: m.id,
+        uid: m.uid || "", username: m.username || "", text: String(m.text || "").slice(0, 600), at: fb.F.serverTimestamp()
+      });
+      toast("Thanks, the report was sent to the admin.");
+    } catch (e) { toast(chatErr(e)); }
+  }
   $("roomIn").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("roomForm").requestSubmit(); } });
   $("roomIn").addEventListener("input", e => { e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 140) + "px"; });
   async function askQuorvynInRoom(room, text){
@@ -3960,8 +4091,9 @@
   $("roomBack").onclick = () => { msgP.classList.remove("inroom"); };
   function openMessages(){
     hidePops(); closeMenu();
-    if (!user) { openModal("authModal"); return; }
+    if (!user) { setMode(false); $("authSub").textContent = "Sign in (or create an account) to chat with everyone, make group chats and send DMs."; openModal("authModal"); return; }
     msgP.classList.add("open");
+    if (!curRoom && window.innerWidth > 760) openRoom(EVERYONE);
     $("needUser").hidden = !!profile.username;
     if (curRoom) { markRead(curRoom); drawRooms(); }
     askNotify();
