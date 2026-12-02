@@ -184,6 +184,9 @@
   .hitem button{background:none; border:none; color:var(--dim); font-size:13px; opacity:.6}
   .hitem button:hover{opacity:1; color:#fff}
   .empty{color:var(--dim); font-size:13px; padding:10px 12px}
+  #searchQ{width:100%}
+  .srecent{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+  .srecent button{background:var(--glass); border:1px solid var(--line); color:var(--text); border-radius:999px; padding:6px 11px; font:inherit; font-size:13px; cursor:pointer; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .keyleft{display:grid; gap:8px; margin:6px 0 16px}
   .keyleft .kl{display:flex; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:14px; background:var(--glass); border:1px solid var(--line); font-size:14px}
   .keyleft .kl b{font-variant-numeric:tabular-nums; white-space:nowrap}
@@ -198,7 +201,7 @@
   .modal h2{margin:0 0 4px; font-size:22px; letter-spacing:-.02em}
   .modal .sub{color:var(--muted); font-size:14px; margin:0 0 20px; line-height:1.5}
   .modal label{display:block; font-size:13px; color:var(--muted); margin:14px 0 6px}
-  .modal input[type=text],.modal input[type=email],.modal input[type=password],.modal textarea{
+  .modal input[type=text],.modal input[type=search],.modal input[type=email],.modal input[type=password],.modal textarea{
     width:100%; background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--text); border-radius:14px; padding:11px 14px; font:inherit; font-size:15px; outline:none}
   .modal textarea{resize:vertical; min-height:96px; max-height:none}
   .modal input:focus,.modal textarea:focus{border-color:rgba(198,168,255,.6)}
@@ -648,6 +651,7 @@
 <nav class="navR">
   <button class="clock" id="clock" type="button" title="Focus timer" aria-label="Current time. Open focus timer"></button>
   <button class="navic msgb" id="msgBtn" title="Messages" aria-label="Messages" hidden>💬</button>
+  <button class="navic" id="searchBtn" title="Search the web" aria-label="Search the web">🔎</button>
   <button class="navic" id="toolsBtn" title="Study tools" aria-label="Study tools" aria-expanded="false">🧰</button>
   <button class="navic" id="helpBtn" title="Help and tour" aria-label="Help and tour">?</button>
   <button class="navic" id="newBtn" title="New chat" aria-label="New chat">＋</button>
@@ -680,6 +684,7 @@
   <button class="mi" data-tool2="translate" type="button">🌍 Translate a conversation</button>
   <button class="mi" id="mAiKey2" type="button">⚡ AI left today &amp; your own key</button>
   <button class="mi" data-tool2="messages" type="button">💬 Messages &amp; group chats</button>
+  <button class="mi" id="mSearch" type="button">🔎 Search the web</button>
   <button class="mi" data-tool="export" type="button">⬇ Export this chat</button>
   <div class="msep"></div>
   <button class="mi" data-tool="theme" type="button">🎨 Theme</button>
@@ -814,6 +819,22 @@
   </div>
 </div>
 
+
+<div class="overlay" id="searchModal">
+  <div class="modal">
+    <button class="x" data-close>×</button>
+    <h2>🔎 Search the web</h2>
+    <p class="sub">Results open in a new tab, so every website works normally.</p>
+    <form id="searchForm" autocomplete="off">
+      <input type="search" id="searchQ" placeholder="Search anything…" enterkeyhint="search" maxlength="300">
+      <div class="units" id="searchEng" role="radiogroup" aria-label="Search with">
+        <button type="button" data-eng="google">Google</button><button type="button" data-eng="ddg">DuckDuckGo</button><button type="button" data-eng="bing">Bing</button>
+      </div>
+      <button class="bigbtn" type="submit" style="margin-top:14px">Search</button>
+    </form>
+    <div class="srecent" id="searchRecent"></div>
+  </div>
+</div>
 
 <div class="overlay" id="keyModal">
   <div class="modal">
@@ -1674,6 +1695,29 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
   if (location.protocol === "file:") {
     const g = $("googleBtn"); if (g) { g.hidden = true; const or = g.nextElementSibling; if (or && or.classList.contains("or")) or.hidden = true; }
   }
+
+  // ---------- Search the web (opens results in a new browser tab; no AI, no limits) ----------
+  const ENGINES = { google: "https://www.google.com/search?q=", ddg: "https://duckduckgo.com/?q=", bing: "https://www.bing.com/search?q=" };
+  const sGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const sSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  function searchEngineUI(){ const e = sGet("qv-search-eng", "google"); $("searchEng").querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.eng === e); b.setAttribute("aria-checked", b.dataset.eng === e); }); }
+  function searchRecentUI(){
+    const list = sGet("qv-search-recent", []), box = $("searchRecent"); box.innerHTML = "";
+    list.forEach(q => { const b = document.createElement("button"); b.type = "button"; b.textContent = "🕘 " + q; b.title = q; b.onclick = () => doSearch(q); box.append(b); });
+    if (list.length) { const c = document.createElement("button"); c.type = "button"; c.textContent = "Clear"; c.onclick = () => { sSet("qv-search-recent", []); searchRecentUI(); }; box.append(c); }
+  }
+  function doSearch(q){
+    q = String(q || "").trim(); if (!q) { $("searchQ").focus(); return; }
+    const eng = ENGINES[sGet("qv-search-eng", "google")] || ENGINES.google;
+    window.open(eng + encodeURIComponent(q), "_blank", "noopener");
+    sSet("qv-search-recent", [q, ...sGet("qv-search-recent", []).filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 8));
+    searchRecentUI(); $("searchQ").value = "";
+  }
+  function openSearch(q){ $("searchQ").value = q || ""; searchEngineUI(); searchRecentUI(); openModal("searchModal"); setTimeout(() => $("searchQ").focus(), 60); }
+  $("searchBtn").onclick = () => openSearch();
+  $("mSearch").onclick = () => { $("toolsMenu").hidden = true; openSearch(); };
+  $("searchEng").querySelectorAll("button").forEach(b => b.onclick = () => { sSet("qv-search-eng", b.dataset.eng); searchEngineUI(); $("searchQ").focus(); });
+  $("searchForm").addEventListener("submit", e => { e.preventDefault(); doSearch($("searchQ").value); });
 
   // ---------- Conversation ----------
   async function ask(text, opts){
