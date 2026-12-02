@@ -766,12 +766,13 @@
   <div class="modal">
     <button class="x" data-close>×</button>
     <h2 id="authTitle">Sign in to Quorvyn</h2>
-    <p class="sub">Save your chats and let Quorvyn remember you.</p>
+    <p class="sub" id="authSub">Save your chats and let Quorvyn remember you. You'll stay signed in on this device.</p>
     <button class="bigbtn alt" id="googleBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
-    <div class="or">or use email</div>
+    <div class="or">or</div>
     <form id="emailForm">
       <div id="nameWrap" hidden><label for="suName">Your name</label><input type="text" id="suName" maxlength="60" autocomplete="name"></div>
-      <label for="email">Email</label><input type="email" id="email" required autocomplete="email">
+      <label for="email" id="emailLbl">Username</label><input type="text" id="email" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100">
+      <div class="uhint" id="suUserHint" hidden></div>
       <label for="pw">Password</label><input type="password" id="pw" required minlength="6" autocomplete="current-password">
       <button class="bigbtn" id="emailBtn" type="submit">Sign in</button>
     </form>
@@ -779,6 +780,9 @@
     <div style="display:flex;justify-content:space-between;gap:10px;margin-top:8px">
       <button class="linkish" id="switchMode" type="button">New here? Create an account</button>
       <button class="linkish" id="forgotBtn" type="button">Forgot password?</button>
+    </div>
+    <p class="sub" id="pwWarn" hidden style="margin-top:12px;font-size:12.5px">Write your password down somewhere safe: accounts made with a username can't reset a forgotten password.</p>
+    <div hidden>
     </div>
   </div>
 </div>
@@ -1666,9 +1670,9 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
   };
   $("keyRemove").onclick = () => { try { localStorage.removeItem("qv-own-key"); } catch {} $("keyMsg").textContent = "Removed. Quorvyn is back on the free allowance."; $("keyRemove").hidden = true; $("aiLeft").textContent = ""; refreshLeft(); };
   setTimeout(refreshLeft, 1500);
-  // Google only allows "Continue with Google" on real web addresses, so the downloaded file uses email sign-in
+  // Google only allows "Continue with Google" on real web addresses, so the downloaded file uses username sign-in
   if (location.protocol === "file:") {
-    const g = $("googleBtn"); if (g) { g.hidden = true; const or = g.nextElementSibling; if (or && or.classList.contains("or")) or.textContent = "Sign in with email"; }
+    const g = $("googleBtn"); if (g) { g.hidden = true; const or = g.nextElementSibling; if (or && or.classList.contains("or")) or.hidden = true; }
   }
 
   // ---------- Conversation ----------
@@ -1775,16 +1779,23 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     o.addEventListener("click", e => { if (e.target === o || e.target.hasAttribute("data-close")) o.classList.remove("open"); });
   });
 
+  // ---- Username logins ----
+  // Firebase signs people in with an email address, so a username quietly becomes "name@quorvyn.invalid".
+  // ".invalid" is reserved and can never be a real domain, so no email (like a password reset) can ever reach it.
+  const LOGIN_DOMAIN = "quorvyn.invalid";
+  const loginEmail = id => id.includes("@") ? id : id.toLowerCase() + "@" + LOGIN_DOMAIN;
+  const isUsernameAccount = u => !!(u && u.email && u.email.endsWith("@" + LOGIN_DOMAIN));
+
   function friendly(err){
     const c = (err && err.code) || "";
     return ({
-      "auth/invalid-email": "That email doesn't look right.",
+      "auth/invalid-email": "Usernames are 3–20 letters, numbers or _.",
       "auth/missing-password": "Please enter a password.",
       "auth/weak-password": "Password needs at least 6 characters.",
-      "auth/email-already-in-use": "There's already an account with that email. Try signing in.",
-      "auth/invalid-credential": "Wrong email or password.",
-      "auth/wrong-password": "Wrong email or password.",
-      "auth/user-not-found": "No account with that email. Try creating one.",
+      "auth/email-already-in-use": "That username is taken. Try another, or sign in.",
+      "auth/invalid-credential": "Wrong username or password. (Signed up with an email? Type your email instead.)",
+      "auth/wrong-password": "Wrong username or password.",
+      "auth/user-not-found": "No account with that username. Try creating one.",
       "auth/too-many-requests": "Too many tries. Wait a minute and try again.",
       "auth/popup-closed-by-user": "Sign-in window was closed.",
       "auth/popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups and try again.",
@@ -1876,6 +1887,10 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     $("switchMode").textContent = up ? "Already have an account? Sign in" : "New here? Create an account";
     $("forgotBtn").hidden = up;
     $("authMsg").textContent = "";
+    $("emailLbl").textContent = up ? "Pick a username" : "Username (or email, for older accounts)";
+    $("email").placeholder = up ? "e.g. dom_23" : "";
+    $("pwWarn").hidden = !up; $("suUserHint").hidden = true;
+    if (up) $("email").dispatchEvent(new Event("input"));
   }
   const acctMenu = $("acctMenu");
   function closeMenu(){ acctMenu.hidden = true; }
@@ -1896,10 +1911,11 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     if (!on) { try { speechSynthesis.cancel(); } catch {} }
   }
   function openProfile(){
-    $("profEmail").textContent = (profile.username ? "@" + profile.username + " · " : "") + (user.email || "");
+    $("profEmail").textContent = (profile.username ? "@" + profile.username : "") + (isUsernameAccount(user) ? "" : (profile.username ? " · " : "") + (user.email || ""));
     $("profUser").value = profile.username || "";
+    $("profUser").disabled = isUsernameAccount(user);
     $("profUid").textContent = user.uid;
-    setHint("3–20 characters: letters, numbers or _");
+    setHint(isUsernameAccount(user) ? "Your username is how you sign in, so it can't be changed." : "3–20 characters: letters, numbers or _");
     $("profName").value = profile.name || "";
     $("profAbout").value = profile.about || "";
     avatarInto($("profAva"), profile);
@@ -1916,22 +1932,47 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
       closeModal("authModal");
     } catch (e) { authMsg(friendly(e)); }
   };
+  // Username box: lowercase, allowed characters only, live "available?" check when creating an account
+  let suSeq = 0, suTimer = null;
+  $("email").addEventListener("input", e => {
+    const el = e.target;
+    if (!signUpMode) return;   // signing in also accepts an email
+    const clean = el.value.toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 20);
+    if (el.value !== clean) el.value = clean;
+    const h = $("suUserHint"), seq = ++suSeq; clearTimeout(suTimer);
+    const hint = (t, k) => { h.hidden = !t; h.textContent = t; h.className = "uhint" + (k ? " " + k : ""); };
+    if (!clean) return hint("3–20 letters, numbers or _");
+    if (!/^[a-z0-9_]{3,20}$/.test(clean)) return hint("Needs at least 3 characters.", "bad");
+    hint("Checking…");
+    suTimer = setTimeout(async () => {
+      try { const snap = await fb.F.getDoc(fb.F.doc(fb.db, "usernames", clean)); if (seq === suSeq) snap.exists() ? hint("@" + clean + " is taken. Try another.", "bad") : hint("@" + clean + " is available ✓", "good"); }
+      catch { if (seq === suSeq) hint(""); }
+    }, 400);
+  });
+
   $("emailForm").addEventListener("submit", async e => {
     e.preventDefault();
-    const email = $("email").value.trim(), pw = $("pw").value, btn = $("emailBtn");
+    const id = $("email").value.trim(), pw = $("pw").value, btn = $("emailBtn");
     btn.disabled = true;
     try {
       if (signUpMode) {
         const name = $("suName").value.trim();
+        const uname = id.toLowerCase();
         if (!name) { authMsg("Please enter your name."); btn.disabled = false; return; }
-        const cred = await fb.A.createUserWithEmailAndPassword(fb.auth, email, pw);
+        if (!/^[a-z0-9_]{3,20}$/.test(uname)) { authMsg("Pick a username: 3–20 letters, numbers or _."); btn.disabled = false; return; }
+        const taken = await fb.F.getDoc(fb.F.doc(fb.db, "usernames", uname)).then(s => s.exists()).catch(() => false);
+        if (taken) { authMsg("@" + uname + " is taken. Try another."); btn.disabled = false; return; }
+        const cred = await fb.A.createUserWithEmailAndPassword(fb.auth, loginEmail(uname), pw);
         await fb.A.updateProfile(cred.user, { displayName: name });
-        const { doc, setDoc, serverTimestamp } = fb.F;
-        profile = { name, about: "", photo: "" };
-        await setDoc(doc(fb.db, "users", cred.user.uid), { ...profile, createdAt: serverTimestamp() });
+        const { doc, writeBatch, serverTimestamp } = fb.F;
+        profile = { name, about: "", photo: "", username: uname };
+        const batch = writeBatch(fb.db);
+        batch.set(doc(fb.db, "users", cred.user.uid), { ...profile, createdAt: serverTimestamp() });
+        batch.set(doc(fb.db, "usernames", uname), { uid: cred.user.uid, createdAt: serverTimestamp() });
+        await batch.commit();
         renderAcct();
       } else {
-        await fb.A.signInWithEmailAndPassword(fb.auth, email, pw);
+        await fb.A.signInWithEmailAndPassword(fb.auth, loginEmail(id), pw);
       }
       $("pw").value = "";
       closeModal("authModal");
@@ -1940,7 +1981,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
   });
   $("forgotBtn").onclick = async () => {
     const email = $("email").value.trim();
-    if (!email) { authMsg("Type your email above first, then click Forgot password."); return; }
+    if (!email.includes("@")) { authMsg("Accounts made with a username can't reset a password by email. If you signed up with an email, type it above and tap Forgot password again."); return; }
     try { await fb.A.sendPasswordResetEmail(fb.auth, email); authMsg("Check your inbox for a reset link.", true); }
     catch (e) { authMsg(friendly(e)); }
   };
@@ -2005,7 +2046,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
       await batch.commit();
       Object.assign(profile, upd); pendingPhoto = null;
       renderAcct();
-      $("profEmail").textContent = "@" + profile.username + " · " + (user.email || "");
+      $("profEmail").textContent = "@" + profile.username + (isUsernameAccount(user) ? "" : " · " + (user.email || ""));
       if (changingU) setHint("That's your username ✓", "good");
       syncStats();
       m.textContent = "Saved ✓"; m.className = "msgline good";

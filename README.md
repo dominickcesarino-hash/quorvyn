@@ -30,3 +30,9 @@ Set in `lib/limits.js` (per day, midnight Eastern): guests 15 AI chat messages, 
 Counts are kept in a free Cloudflare D1 database bound to the Pages project as `DB`. Until it's added, nobody is limited.
 People who run out can paste their own free Gemini key in the app (⚡ AI left today & your own key). It stays on their device, calls Google directly, and keeps half of its daily allowance for chat.
 
+### Accounts: username and password
+
+People sign up with a name, a username and a password, and stay signed in on that device until they sign out.
+Behind the scenes a username becomes the private login address `username@quorvyn.invalid` (`.invalid` can never be a real domain, so no email can ever reach it).
+Older accounts made with a real email still sign in by typing their email. Username accounts can't reset a forgotten password, and their username can't be changed because it's their login.
+
