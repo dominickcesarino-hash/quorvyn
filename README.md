@@ -16,3 +16,17 @@ A free personal AI assistant website, powered by Google's free Gemini API.
 Settings such as the model and the reply length are at the top of `chat.mjs`.
 To use a different model, add a `GEMINI_MODEL` environment variable in Netlify.
 Updated
+
+## Quorvyn is now a downloadable file
+
+- `index.html` is the download page shown at quorvyn.pages.dev.
+- `app/quorvyn.html` is the app's source. Run `node scripts/build-file.mjs` after changing it (or `lib/prompt.js`) to rebuild `download/Quorvyn.html`, the file people download.
+- `lib/prompt.js` is Quorvyn's "brain" (instructions and features), shared by the server and the file's own-key mode.
+- The server (`functions/api/`) still runs at quorvyn.pages.dev: it keeps the Gemini key secret, makes voice clips, and sends new-account alerts. The file talks to it by its full address.
+
+### Daily AI allowances
+
+Set in `lib/limits.js` (per day, midnight Eastern): guests 15 AI chat messages, 5 extras, 5 voice replies; signed-in members 40 / 20 / 20. The admin is unlimited. Messages and group chats with people never count.
+Counts are kept in a free Cloudflare D1 database bound to the Pages project as `DB`. Until it's added, nobody is limited.
+People who run out can paste their own free Gemini key in the app (⚡ AI left today & your own key). It stays on their device, calls Google directly, and keeps half of its daily allowance for chat.
+

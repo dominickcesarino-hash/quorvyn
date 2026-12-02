@@ -1,0 +1,4 @@
+# Make the app download as a file instead of opening as a web page
+/download/*
+  Content-Disposition: attachment; filename="Quorvyn.html"
+  Cache-Control: no-cache

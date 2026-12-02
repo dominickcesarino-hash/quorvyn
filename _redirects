@@ -1,0 +1,5 @@
+# The app is downloaded as a file now; keep its source and tooling folders off the website
+/app/*      /   302
+/lib/*      /   302
+/scripts/*  /   302
+/netlify/*  /   302
