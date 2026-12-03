@@ -872,7 +872,6 @@
   <button class="rb" type="button" data-view="chat"><i>💬</i>Chat<span class="rdot" id="railDot" hidden></span></button>
   <button class="rb" type="button" data-view="ai"><i>✨</i>AI</button>
   <button class="rb" type="button" data-view="study"><i>📚</i>Study</button>
-  <button class="rb" type="button" data-view="browse"><i>🌐</i>Browse</button>
   <button class="rme guest" id="railMe" type="button" title="Sign in" aria-label="Your account">👤</button>
 </nav>
 
@@ -891,7 +890,7 @@
       <button type="button" data-go="ai"><span>✨</span>Ask Quorvyn AI</button>
       <button type="button" data-go="cards"><span>🃏</span>Make flashcards</button>
       <button type="button" data-go="quiz"><span>🧠</span>Quiz me</button>
-      <button type="button" data-go="browse"><span>🌐</span>Browse the web</button>
+      <button type="button" data-go="tasks"><span>✅</span>To-do list</button>
     </div>
     <div class="hgrid" style="margin-top:16px">
       <div class="hcard"><h4><span>DIRECT MESSAGES</span><button type="button" id="hOpenDms">All chats →</button></h4><div id="hDms"></div></div>
@@ -937,7 +936,7 @@
 <nav class="navR">
   <button class="clock" id="clock" type="button" title="Focus timer" aria-label="Current time. Open focus timer"></button>
   <button class="navic msgb" id="msgBtn" title="Chat: #everyone, groups and DMs" aria-label="Chat">💬</button>
-  <button class="navic" id="searchBtn" title="Search the web" aria-label="Search the web">🔎</button>
+  <button class="navic" id="searchBtn" title="Search the web" aria-label="Search the web" hidden>🔎</button>
   <button class="navic" id="toolsBtn" title="Study tools" aria-label="Study tools" aria-expanded="false">🧰</button>
   <button class="navic" id="helpBtn" title="Help and tour" aria-label="Help and tour">?</button>
   <button class="navic" id="newBtn" title="New chat" aria-label="New chat">＋</button>
@@ -970,7 +969,7 @@
   <button class="mi" data-tool2="translate" type="button">🌍 Translate a conversation</button>
   <button class="mi" id="mAiKey2" type="button">⚡ AI left today &amp; your own key</button>
   <button class="mi" data-tool2="messages" type="button">💬 Messages &amp; group chats</button>
-  <button class="mi" id="mSearch" type="button">🔎 Search the web</button>
+  <button class="mi" id="mSearch" type="button" hidden>🔎 Search the web</button>
   <button class="mi" data-tool="export" type="button">⬇ Export this chat</button>
   <div class="msep"></div>
   <button class="mi" data-tool="theme" type="button">🎨 Theme</button>
@@ -4898,7 +4897,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
   window.addEventListener("storage", () => { if (view === "home") drawHome(); });
   drawRailMe();
   let startView = "home"; try { startView = localStorage.getItem("qv-view") || "home"; } catch {}
-  setView(["home", "ai", "study", "browse"].includes(startView) ? startView : "home");
+  setView(["home", "ai", "study"].includes(startView) ? startView : "home");   // Browse is switched off for now
 
   statusDot.classList.remove("off"); statusDot.title = "Online";
   updateSend();
