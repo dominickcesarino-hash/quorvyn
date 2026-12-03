@@ -4711,9 +4711,25 @@
     bLastUrl = url; $("bTitle").textContent = "🌐 " + host;
     $("bRes").hidden = true; $("bWeb").hidden = true; $("bView").classList.add("on");
     const fr = $("bFrame"); fr.removeAttribute("srcdoc"); fr.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"); fr.src = url;
-    $("bNote").textContent = "Some websites (like Google, YouTube, Instagram and banks) don't allow being shown inside other apps, so they'll stay blank here. Use “Open in new tab ↗” for those.";
+    $("bNote").textContent = "If you see “refused to connect”, this website doesn't allow being shown inside other apps. Use “Open in new tab ↗” at the top right.";
   }
-  $("bForm").addEventListener("submit", e => { e.preventDefault(); const q = $("bQ").value.trim(); if (!q) return; looksLikeSite(q) ? openSite(q) : bSearch(q); });
+  // Most websites refuse to be shown inside other apps, so a typed website gets a card: open it in a tab (works
+  // everywhere) or try it inside Quorvyn (works only for sites that allow it).
+  function siteCard(q){
+    const url = /^https?:\/\//i.test(q) ? q : "https://" + q; let host = q; try { host = new URL(url).hostname; } catch {}
+    $("bView").classList.remove("on"); $("bWeb").hidden = true; $("bNote").textContent = "";
+    const res = $("bRes"); res.hidden = false; res.innerHTML = "";
+    const card = el("div", { class: "hcard" });
+    card.append(el("h4", null, "WEBSITE"), el("div", { style: "font-size:18px;font-weight:700;margin-bottom:4px" }, "🌐 " + host),
+      el("div", { class: "hempty" }, "Most websites (Google, YouTube, Instagram, school and news sites) don't allow being shown inside other apps, so they open best in a tab."));
+    const row = el("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" });
+    const open = el("button", { type: "button", class: "hbtn" }, "Open " + host + " ↗"); open.onclick = () => window.open(url, "_blank", "noopener");
+    const inside = el("button", { type: "button", class: "bweb" }, "Try inside Quorvyn");
+    Object.assign(inside.style, { background: "#262036", border: "1px solid rgba(255,255,255,.08)", color: "var(--text)", borderRadius: "10px", padding: "0 14px", minHeight: "42px", cursor: "pointer", font: "inherit", fontSize: "14px" });
+    inside.onclick = () => openSite(q);
+    row.append(open, inside); card.append(row); res.append(card);
+  }
+  $("bForm").addEventListener("submit", e => { e.preventDefault(); const q = $("bQ").value.trim(); if (!q) return; looksLikeSite(q) ? siteCard(q) : bSearch(q); });
   $("bBack").onclick = () => { $("bFrame").removeAttribute("src"); $("bFrame").srcdoc = ""; bShowResults(); };
   $("bNewTab").onclick = () => { if (bLastUrl) window.open(bLastUrl, "_blank", "noopener"); };
 
