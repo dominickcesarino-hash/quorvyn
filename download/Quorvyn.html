@@ -597,6 +597,99 @@
   .room.unread b{color:#fff} .room.unread small{color:var(--text); font-weight:600}
   .room.unread:after{content:""; width:9px; height:9px; border-radius:50%; background:var(--pink); flex:none}
   .mnote{font-size:11.5px; color:var(--dim); line-height:1.5; margin-top:10px}
+  .msgp.withmembers .mwrap{grid-template-columns:260px 1fr 240px}
+  /* --- Discord-style look --- */
+  .msgp{background:#0e0c15; backdrop-filter:none; -webkit-backdrop-filter:none}
+  .msgp .mwrap{max-width:none; gap:0; padding:0; grid-template-columns:260px 1fr}
+  .msgp .mside,.msgp .mmain,.msgp .mmembers{border-radius:0; border:none}
+  .msgp .mside{background:#15121f; border-right:1px solid rgba(255,255,255,.06); padding:14px 10px 0}
+  .msgp .mmain{background:#1b1727}
+  .msgp .mmembers{background:#15121f; border-left:1px solid rgba(255,255,255,.06)}
+  .msgp .mhead2 h2{font-size:15px; letter-spacing:.06em; font-weight:800; padding-left:6px}
+  .msgp .mhead2 .abtn{padding:5px 10px}
+  .msgp .mnew{display:none}
+  .rsec{display:flex; align-items:center; justify-content:space-between}
+  .rsec button{background:none; border:none; color:var(--dim); font-size:18px; line-height:1; padding:0 4px; cursor:pointer}
+  .rsec button:hover{color:#fff}
+  .msgp .rooms{margin:8px 0 0; padding:0}
+  .msgp .room{padding:6px 10px; border-radius:8px; gap:10px; margin:1px 0}
+  .msgp .room .rava{width:30px; height:30px; font-size:13px}
+  .msgp .room .rava.pub{background:none; color:var(--dim); font-size:20px; width:22px; font-weight:500}
+  .msgp .room .rinfo b{font-size:14.5px; font-weight:500; color:var(--muted)}
+  .msgp .room .rinfo small{font-size:12px}
+  .msgp .room.chan .rinfo small{display:none}
+  .msgp .room.active{background:rgba(198,168,255,.16)} .msgp .room.active .rinfo b,.msgp .room.unread .rinfo b{color:#fff; font-weight:600}
+  .mme{display:flex; align-items:center; gap:10px; margin:8px -10px 0; padding:10px 12px; background:#110e19; border-top:1px solid rgba(255,255,255,.06)}
+  .mme .rava{width:32px; height:32px; font-size:13px; position:relative; overflow:visible}
+  .mme .rava img{width:100%; height:100%; border-radius:50%; object-fit:cover}
+  .mme b{flex:1; min-width:0; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .mme button{background:none; border:none; color:var(--dim); font-size:16px; cursor:pointer; padding:4px}
+  .mme button:hover{color:#fff}
+  .msgp .roomhead{padding:12px 16px; border-bottom:1px solid rgba(255,255,255,.06); background:#1b1727}
+  .msgp .roomhead .rh b{font-size:16px; font-weight:700}
+  .msgp .roommsgs{padding:10px 0 16px; gap:0}
+  .msgp .mday{display:flex; align-items:center; gap:10px; align-self:stretch; margin:16px 16px 4px; font-size:11.5px; font-weight:600}
+  .msgp .mday:before,.msgp .mday:after{content:""; flex:1; height:1px; background:rgba(255,255,255,.08)}
+  .msgp .mrow{display:block; max-width:none; align-self:stretch; padding:2px 64px 2px 72px; position:relative; align-items:initial}
+  .msgp .mrow.first{margin-top:14px}
+  .msgp .mrow:hover,.msgp .mrow.sel{background:rgba(255,255,255,.035)}
+  .msgp .mrow.mine{align-self:stretch}
+  .mav{position:absolute; left:16px; top:4px; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:700; color:#fff; font-size:16px; border:none; padding:0; cursor:pointer;
+    background:linear-gradient(135deg,var(--pink),var(--violet)); overflow:hidden}
+  .mav img{width:100%; height:100%; object-fit:cover}
+  .mrow.bot .mav{background:conic-gradient(from 200deg,var(--cyan),var(--violet),var(--pink),var(--peach),var(--cyan))}
+  .mhdr{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .mname{font:inherit; font-weight:700; color:#fff; background:none; border:none; padding:0; font-size:15px; cursor:pointer}
+  .mname:hover{text-decoration:underline}
+  .mrow.bot .mname{color:#7fe6ff}
+  .mts{font-size:11.5px; color:var(--dim)}
+  .mtext{font-size:15px; line-height:1.45; white-space:pre-wrap; word-wrap:break-word; color:#e3dff2}
+  .mrow.bot .mtext{white-space:normal} .mrow.bot .mtext p{margin:0 0 6px} .mrow.bot .mtext p:last-child{margin:0}
+  .mhov{position:absolute; left:8px; top:5px; width:56px; text-align:center; font-size:10.5px; color:var(--dim); opacity:0}
+  .mrow:not(.first):hover .mhov{opacity:1}
+  .msgp .macts{position:absolute; top:-14px; right:16px; left:auto; translate:none; transform:none; display:flex; gap:2px; padding:2px; background:#221d33; border:1px solid var(--line); border-radius:8px; opacity:0; z-index:2}
+  .msgp .mrow.mine .macts{left:auto; right:16px; translate:none}
+  .msgp .mrow:hover .macts,.msgp .macts:focus-within{opacity:1}
+  .msgp .macts button{background:none; border:none; padding:4px 7px}
+  .msgp .macts button:hover{background:var(--glass2)}
+  .msgp .roomform{padding:8px 16px 16px; border-top:none; align-items:center}
+  .msgp .roomform textarea{background:#262036; border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:11px 14px}
+  .emobtn{flex:none; width:42px; height:42px; border-radius:10px; border:1px solid rgba(255,255,255,.08); background:#262036; font-size:19px; cursor:pointer}
+  .emobtn:hover{background:#2f2842}
+  .emopick{display:grid; grid-template-columns:repeat(8,1fr); gap:2px; margin:0 16px 6px; padding:8px; background:#221d33; border:1px solid var(--line); border-radius:12px; max-width:340px}
+  .emopick button{background:none; border:none; font-size:22px; padding:4px; border-radius:8px; cursor:pointer}
+  .emopick button:hover{background:var(--glass2)}
+  .roomform textarea:disabled{opacity:.55}
+  .ucadmin{margin-top:16px; padding-top:14px; border-top:1px solid var(--line); text-align:left}
+  .uctitle{font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--accent); margin-bottom:6px}
+  .ucto{font-size:13px; color:var(--muted); margin-bottom:8px}
+  .ucrow{display:flex; gap:8px; flex-wrap:wrap} .ucrow select{flex:1; background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:8px; font:inherit}
+  .ucrow select option{background:#14111f}
+  .mmembers{min-height:0; display:flex; flex-direction:column; border-radius:24px; background:rgba(26,21,42,.7); border:1px solid var(--line); padding:16px}
+  .mmembers input{width:100%; margin-top:12px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--text); border-radius:12px; padding:9px 12px; font:inherit; font-size:14px; outline:none}
+  .memlist{flex:1; overflow-y:auto; margin:8px -6px 0; padding:0 6px}
+  .mem{display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:7px 8px; border-radius:12px; border:none; background:none; color:var(--text); font:inherit; cursor:pointer}
+  .mem:hover{background:var(--glass)}
+  .mem .rava{width:32px; height:32px; font-size:13px; position:relative; overflow:visible}
+  .mem .rava img,.ucava img,.mlab .ma img{width:100%; height:100%; border-radius:50%; object-fit:cover}
+  .mem .dot,.ucava .dot{position:absolute; right:-1px; bottom:-1px; width:11px; height:11px; border-radius:50%; background:#3ddc84; box-shadow:0 0 0 2px #1a152a}
+  .mem.off{opacity:.55}
+  .mem .mi2{flex:1; min-width:0} .mem .mi2 b{display:block; font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap} .mem .mi2 small{display:block; font-size:12px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .mlab{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted); margin:3px 6px 8px; background:none; border:none; padding:0; font-family:inherit; cursor:pointer}
+  .mrow.mine .mlab{flex-direction:row-reverse}
+  .mlab .ma{width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:10px; font-weight:700; color:#fff; background:linear-gradient(135deg,var(--pink),var(--violet)); overflow:hidden; flex:none}
+  .mlab b{color:var(--text); font-weight:600}
+  .mlab:hover b{text-decoration:underline}
+  .mlab .mtime{color:var(--dim)}
+  .ucard{text-align:center}
+  .ucava{width:84px; height:84px; margin:4px auto 12px; border-radius:50%; display:grid; place-items:center; font-size:32px; font-weight:700; color:#fff; background:linear-gradient(135deg,var(--pink),var(--violet)); position:relative}
+  .ucava .dot{width:18px; height:18px; right:2px; bottom:2px; box-shadow:0 0 0 3px #1a152a}
+  .uchandle{color:var(--accent); font-weight:600; margin-top:-6px}
+  .ucmeta{color:var(--dim); font-size:13px; margin:10px 0 16px; line-height:1.6}
+  .ucbtns{display:flex; gap:8px} .ucbtns .bigbtn{flex:1; margin:0}
+  .afilter{display:flex; gap:8px; margin-bottom:8px} .afilter input{flex:1} .afilter select{background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:8px; font:inherit}
+  .afilter select option{background:#14111f}
+  .onl{display:inline-flex; align-items:center; gap:6px; font-size:12.5px} .onl i{width:8px; height:8px; border-radius:50%; background:#3ddc84; display:inline-block} .onl.off i{background:var(--dim)}
   .rsec{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin:14px 10px 4px}
   .rsec:first-child{margin-top:2px}
   .rava.pub{background:linear-gradient(135deg,var(--peach),var(--pink)); font-size:19px}
@@ -638,6 +731,15 @@
   @media (max-width:760px){
     .mwrap{grid-template-columns:1fr; padding:10px}
     .msgp.inroom .mside{display:none}
+    .msgp.withmembers .mwrap{grid-template-columns:1fr}
+    .msgp .mwrap{grid-template-columns:1fr}
+    .msgp .mrow{padding:2px 14px 2px 60px}
+    .mav{left:12px; width:36px; height:36px}
+    .mhov{display:none}
+    .msgp .macts{position:static; opacity:1; display:none; width:max-content; margin-top:4px}
+    .msgp .mrow.sel .macts{display:flex}
+    .msgp.members .mside,.msgp.members .mmain{display:none!important}
+    #membersBtn{padding:6px 10px}
     .msgp:not(.inroom) .mmain{display:none}
     .roomback{display:inline-block}
     .mdel{opacity:.6}
@@ -912,7 +1014,7 @@
     <div class="hsec"><b>📷 Homework help</b><p>Tap the camera button in the message bar to add a photo of a problem. With <i>Hints, not answers</i> on, Quorvyn walks you through it step by step instead of just giving the answer. You can turn hints mode on for every chat from the 🧰 menu.</p></div>
     <div class="hsec"><b>⏱ Focus timer and 🔥 streaks</b><p>Tap the clock (top right) to start a focus timer (25 minutes of work, then a 5 minute break). The <i>Today</i> card shows your study streak, focus sessions and what's due.</p></div>
     <div class="hsec"><b>🎨 Themes and ⌨ shortcuts</b><p>Pick Aurora, Ocean, Sunset, Forest or Light from <i>🎨 Theme</i>. Press <i>Ctrl + K</i> for a new chat, <i>/</i> to jump to the message box, and <i>Ctrl + /</i> to see all shortcuts.</p></div>
-    <div class="hsec"><b>💬 Chat</b><p>Tap 💬 (top right) for <b>#everyone</b>, a live chat with all Quorvyn members, plus group chats (up to 20 people) and DMs by @username. Type <i>@quorvyn</i> in a group or DM and Quorvyn joins in. Use 🚩 to report a message and 🚫 to block someone. Only the people in a group or DM can see it; #everyone is public to members.</p></div>
+    <div class="hsec"><b>💬 Chat</b><p>Tap 💬 (top right) for <b>#general</b>, a live chat with all Quorvyn members, plus group chats (up to 20 people) and DMs by @username. Type <i>@quorvyn</i> in a group or DM and Quorvyn joins in. Use 🚩 to report a message and 🚫 to block someone. Only the people in a group or DM can see it; #general is public to members.</p></div>
     <div class="hsec"><b>🧮 Instant math and conversions</b><p>Type things like <i>15% of 80</i>, <i>(12+8)*3</i>, <i>5 miles in km</i> or <i>72 f to c</i> and get the answer right away, no waiting.</p></div>
     <div class="hsec"><b>✍️ Writing helper, 🌍 translator and ⏳ countdowns</b><p>From 🧰: paste text to fix grammar, shorten it, make it formal or casual, or turn it into bullet points. <i>Translate a conversation</i> lets you talk with someone in another language, out loud. <i>Countdowns</i> show the days until birthdays, breaks or trips on your home screen.</p></div>
     <div class="hsec"><b>🔊 Read replies aloud</b><p>Turn it on from your name menu (or the 🔊 button if you're not signed in) and every reply is read out loud.</p></div>
@@ -1109,7 +1211,7 @@
 <div class="msgp" id="msgP" role="dialog" aria-label="Messages">
   <div class="mwrap">
     <aside class="mside">
-      <div class="mhead2"><h2>💬 Chat</h2><button class="abtn" id="msgClose" type="button">Close</button></div>
+      <div class="mhead2"><h2>💬 QUORVYN</h2><button class="abtn" id="msgClose" type="button" title="Close chat">✕</button></div>
       <div class="needuser" id="needUser" hidden>Pick a @username so friends can find you. <button class="linkish" id="needUserBtn" type="button">Set it up →</button></div>
       <div class="mnew"><button type="button" class="abtn" id="nmBtn">✉️ New message</button><button type="button" class="abtn" id="ngBtn">👥 New group</button></div>
       <div class="newbox" id="newBox" hidden>
@@ -1119,8 +1221,9 @@
         <div class="msgline" id="newBoxMsg"></div>
       </div>
       <div class="rooms" id="roomList"></div>
-      <div class="mnote"><b>#everyone</b> is public to all Quorvyn members. Groups and DMs are only seen by the people in them. Type <b>@quorvyn</b> in a group or DM to ask Quorvyn. Be kind, and never share passwords, your address or other personal info.</div>
+      <div class="mnote"><b>#general</b> is public to all Quorvyn members. Groups and DMs are only seen by the people in them. Type <b>@quorvyn</b> in a group or DM to ask Quorvyn. Be kind, and never share passwords, your address or other personal info.</div>
       <div class="mnote" id="blockedNote" hidden></div>
+      <div class="mme" id="mMe"></div>
     </aside>
     <section class="mmain">
       <div class="roomempty" id="roomEmpty"><div>💬</div>Pick a conversation, or start a new one.</div>
@@ -1128,15 +1231,39 @@
         <div class="roomhead">
           <button type="button" class="abtn roomback" id="roomBack" aria-label="Back to conversations">←</button>
           <div class="rh"><b id="roomTitle"></b><small id="roomSub"></small></div>
+          <button type="button" class="abtn" id="membersBtn" title="Members">👥 Members</button>
           <button type="button" class="abtn" id="roomAdd" hidden>+ Add people</button>
           <button type="button" class="abtn" id="roomLeave" hidden>Leave</button>
         </div>
         <div class="roommsgs" id="roomMsgs"></div>
         <div class="slownote" id="slowNote" hidden></div>
-        <form class="roomform" id="roomForm"><textarea id="roomIn" rows="1" maxlength="4000" placeholder="Message…"></textarea><button class="send" type="submit" aria-label="Send">
+        <div class="emopick" id="emoPick" hidden></div>
+        <form class="roomform" id="roomForm"><button type="button" class="emobtn" id="emoBtn" title="Emoji" aria-label="Emoji">😊</button><textarea id="roomIn" rows="1" maxlength="4000" placeholder="Message…"></textarea><button class="send" type="submit" aria-label="Send">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
       </div>
     </section>
+    <aside class="mmembers" id="membersP" hidden>
+      <div class="mhead2"><h2>👥 Members</h2><button class="abtn" id="membersClose" type="button">Close</button></div>
+      <input type="search" id="memSearch" placeholder="Search @usernames…" autocomplete="off">
+      <div class="memlist" id="memList"></div>
+    </aside>
+  </div>
+</div>
+
+<div class="overlay" id="userCard">
+  <div class="modal ucard">
+    <button class="x" data-close>×</button>
+    <div class="ucava" id="ucAva"></div>
+    <h2 id="ucName"></h2>
+    <div class="uchandle" id="ucHandle"></div>
+    <div class="ucmeta" id="ucMeta"></div>
+    <div class="ucbtns"><button class="bigbtn" id="ucMsg" type="button">💬 Message</button><button class="bigbtn ghosty" id="ucBlock" type="button">🚫 Block</button></div>
+    <div class="ucadmin" id="ucAdmin" hidden>
+      <div class="uctitle">🛡 Admin</div>
+      <div class="ucto" id="ucToState"></div>
+      <div class="ucrow"><select id="ucToLen"><option value="300000">5 minutes</option><option value="3600000">1 hour</option><option value="86400000">1 day</option><option value="604800000">1 week</option></select>
+        <button class="abtn white" id="ucToGo" type="button">⏱ Time out</button><button class="abtn" id="ucToEnd" type="button" hidden>End timeout</button></div>
+    </div>
   </div>
 </div>
 
@@ -1189,11 +1316,14 @@
         <div class="note">While paused, nobody can chat (including you). The admin page still works.</div>
         <div class="amsg" id="aPauseMsgOut"></div></div>
     </div>
-    <div class="apanel"><h3>🚩 Reports from #everyone, groups and DMs</h3>
+    <div class="apanel"><h3>🚩 Reports from #general, groups and DMs</h3>
       <div id="aReports"><div class="note">Loading…</div></div>
       <div class="amsg" id="aReportsMsg"></div></div>
     <div class="apanel"><h3>👥 Users</h3>
-      <div class="twrap"><table class="utable"><thead><tr><th>User</th><th>Joined</th><th>Last active</th><th>Messages</th><th></th></tr></thead><tbody id="aUsers"></tbody></table></div>
+      <div class="afilter"><input type="search" id="aUserSearch" placeholder="Search @username or name…" autocomplete="off">
+        <select id="aUserFilter"><option value="all">Everyone</option><option value="online">Online now</option><option value="new">New this week</option><option value="active">Active today</option><option value="banned">Banned</option></select></div>
+      <div class="note" id="aUserCount"></div>
+      <div class="twrap"><table class="utable"><thead><tr><th>User</th><th>Status</th><th>Joined</th><th>Last active</th><th>AI messages</th><th></th></tr></thead><tbody id="aUsers"></tbody></table></div>
       <div class="note">For privacy, you only see usernames and activity, never anyone's chats or "remember" notes. Banning stops someone from using their account.</div>
       <div class="amsg" id="aUsersMsg"></div></div>
   </div>
@@ -2110,7 +2240,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
       }
       batch.set(doc(fb.db, "users", user.uid), upd, { merge: true });
       await batch.commit();
-      Object.assign(profile, upd); pendingPhoto = null;
+      Object.assign(profile, upd); pendingPhoto = null; writePresence();
       renderAcct();
       $("profEmail").textContent = "@" + profile.username + (isUsernameAccount(user) ? "" : " · " + (user.email || ""));
       if (changingU) setHint("That's your username ✓", "good");
@@ -2403,6 +2533,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     catch (e) { console.error(e); problems.push("Couldn't load accounts (" + (e.code || e.message) + ")."); }
     try { (await getDocs(collection(fb.db, "daily"))).docs.forEach(d => days[d.id] = d.data().messages || 0); } catch (e) { console.error(e); }
     try { (await getDocs(collection(fb.db, "banned"))).docs.forEach(d => bans.add(d.id)); } catch (e) { console.error(e); }
+    let seen = {}; try { (await getDocs(collection(fb.db, "profiles"))).docs.forEach(d => seen[d.id] = d.data().lastSeen); } catch {}
     await loadSiteCfg(); await loadOGQuiet();
     loadReports(bans);
     const um = $("aUsersMsg");
@@ -2446,7 +2577,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     const firstIds = [...users].sort((a, b) => tsOf(a.joined) - tsOf(b.joined)).slice(0, OG_MAX).map(u => u.id);
     users.sort((a, b) => tsOf(b.lastActive) - tsOf(a.lastActive));
     const tb = $("aUsers"); tb.innerHTML = "";
-    if (!users.length) { const tr = el("tr"); const td = el("td", { colspan: "5" }, "No accounts yet."); tr.append(td); tb.append(tr); }
+    if (!users.length) { const tr = el("tr"); const td = el("td", { colspan: "6" }, "No accounts yet."); tr.append(td); tb.append(tr); }
     for (const u of users) {
       const isBanned = bans.has(u.id), me = user && u.id === user.uid;
       const tr = el("tr"); if (isBanned) tr.className = "banned";
@@ -2464,10 +2595,23 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
         bt.onclick = () => toggleBan(u, isBanned, bt);
         act.append(bt);
       }
-      tr.append(who, el("td", null, fmtDate(tsOf(u.joined))), el("td", null, ago(tsOf(u.lastActive))), el("td", null, String(u.messages || 0)), act);
+      const online = seen[u.id] && Date.now() - tsOf(seen[u.id]) < 3 * 60e3;
+      const st = el("td"); st.append(el("span", { class: "onl" + (online ? "" : " off") }, el("i"), online ? "Online" : isBanned ? "Banned" : "Offline"));
+      tr.append(who, st, el("td", null, fmtDate(tsOf(u.joined))), el("td", null, ago(Math.max(tsOf(u.lastActive), tsOf(seen[u.id])))), el("td", null, String(u.messages || 0)), act);
+      Object.assign(tr.dataset, { q: ((u.username || "") + " " + (u.name || "")).toLowerCase(), online: online ? "1" : "", banned: isBanned ? "1" : "",
+        isnew: tsOf(u.joined) > now - 7 * DAY ? "1" : "", active: Math.max(tsOf(u.lastActive), tsOf(seen[u.id])) > now - DAY ? "1" : "" });
       tb.append(tr);
     }
+    filterAdminUsers();
   }
+  function filterAdminUsers(){
+    const q = $("aUserSearch").value.trim().toLowerCase().replace(/^@/, ""), f = $("aUserFilter").value;
+    const rows = [...$("aUsers").querySelectorAll("tr[data-q]")]; let shown = 0;
+    rows.forEach(tr => { const ok = (!q || tr.dataset.q.includes(q)) && (f === "all" || (f === "online" && tr.dataset.online) || (f === "banned" && tr.dataset.banned) || (f === "new" && tr.dataset.isnew) || (f === "active" && tr.dataset.active)); tr.hidden = !ok; if (ok) shown++; });
+    $("aUserCount").textContent = `Showing ${shown} of ${rows.length} accounts · ${rows.filter(r => r.dataset.online).length} online now`;
+  }
+  $("aUserSearch").addEventListener("input", filterAdminUsers);
+  $("aUserFilter").addEventListener("change", filterAdminUsers);
   async function toggleBan(u, isBanned, bt){
     const m = $("aUsersMsg"), name = u.username ? "@" + u.username : "this user";
     if (!bt.dataset.confirm) { bt.dataset.confirm = "1"; bt.textContent = isBanned ? "Confirm unban?" : "Confirm ban?"; setTimeout(() => { if (bt.isConnected) { bt.dataset.confirm = ""; bt.textContent = isBanned ? "Unban" : "Ban"; } }, 3000); return; }
@@ -2491,7 +2635,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     reps.forEach(r => {
       const card = el("div", { class: "rep" });
       const when = r.at && r.at.toDate ? r.at.toDate().toLocaleString() : "";
-      card.append(el("b", null, "@" + (r.username || "someone")), el("small", null, ` in ${r.where === "everyone" ? "#everyone" : r.where === "group" ? "a group chat" : "a DM"} · reported by @${r.byUsername || "someone"} · ${when}`));
+      card.append(el("b", null, "@" + (r.username || "someone")), el("small", null, ` in ${r.where === "everyone" ? "#general" : r.where === "group" ? "a group chat" : "a DM"} · reported by @${r.byUsername || "someone"} · ${when}`));
       card.append(el("q", null, r.text || "(no text)"));
       if (r.reason) card.append(el("small", null, "Reason: " + r.reason));
       const row = el("div", { class: "row2" }), btn = (t, fn, white) => { const b = el("button", { type: "button", class: "abtn" + (white ? " white" : "") }, t); b.onclick = fn; row.append(b); };
@@ -3960,6 +4104,109 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
   const PUB_MAX = 500, SLOW_SECS = 5;
   let pubUnsub = null, pubLatest = null, lastPubPost = 0;
   const isPub = r => r && r.type === "public";
+  // Public profiles (profiles/{uid}): @username, name, photo, joined, lastSeen. Used for the members list,
+  // profile cards and the little name tags under messages. "Online" = active in the last 3 minutes.
+  const ONLINE_MS = 3 * 60e3;
+  let profs = {}, profsUnsub = null, presenceTimer = null;
+  const isOnline = p => p && Date.now() - tsMs(p.lastSeen) < ONLINE_MS;
+  async function writePresence(){
+    if (!user || !fb || !profile.username || document.hidden) return;
+    const joined = user.metadata && user.metadata.creationTime ? new Date(user.metadata.creationTime).getTime() : Date.now();
+    const photo = String(profile.photo || ""); 
+    try { await fb.F.setDoc(fb.F.doc(fb.db, "profiles", user.uid), { username: profile.username, name: String(profile.name || "").slice(0, 60), photo: photo.length <= 60000 ? photo : "", joined, lastSeen: fb.F.serverTimestamp() }); } catch (e) { console.warn("presence", e); }
+  }
+  function startPresence(){
+    clearInterval(presenceTimer); writePresence(); presenceTimer = setInterval(writePresence, 2 * 60e3);
+    const { collection, query, limit, onSnapshot } = fb.F;
+    profsUnsub = onSnapshot(query(collection(fb.db, "profiles"), limit(500)), snap => {
+      profs = {}; snap.docs.forEach(d => profs[d.id] = d.data());
+      drawMembers(); if (curRoom) drawMsgs();
+    }, e => { const l = $("memList"); if (l) { l.innerHTML = ""; l.append(el("div", { class: "empty" }, "The members list needs the newest Firebase rules (see firebase-chat-rules.txt).")); } });
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) writePresence(); });
+  function avatarSmall(box, p, fallback){
+    box.innerHTML = "";
+    if (p && p.photo) { const im = document.createElement("img"); im.src = p.photo; im.alt = ""; box.append(im); }
+    else box.textContent = ((p && (p.username || p.name)) || fallback || "?")[0].toUpperCase();
+  }
+  function drawMembers(){
+    const list = $("memList"); if (!list || $("membersP").hidden) return;
+    const q = $("memSearch").value.trim().toLowerCase().replace(/^@/, "");
+    const all = Object.entries(profs).filter(([uid, p]) => p.username && !isBlocked(uid) && (!q || p.username.includes(q) || String(p.name || "").toLowerCase().includes(q)));
+    const on = all.filter(([, p]) => isOnline(p)).sort((a, b) => a[1].username.localeCompare(b[1].username));
+    const off = all.filter(([, p]) => !isOnline(p)).sort((a, b) => tsMs(b[1].lastSeen) - tsMs(a[1].lastSeen));
+    list.innerHTML = "";
+    const sec = (t, arr) => {
+      list.append(el("div", { class: "rsec" }, `${t} — ${arr.length}`));
+      arr.forEach(([uid, p]) => {
+        const row = el("button", { type: "button", class: "mem" + (isOnline(p) ? "" : " off") });
+        const av = el("span", { class: "rava" }); avatarSmall(av, p); if (isOnline(p)) av.append(el("i", { class: "dot" }));
+        const info = el("span", { class: "mi2" }); info.append(el("b", null, "@" + p.username + (uid === user.uid ? " (you)" : "")), el("small", null, p.name || (isOnline(p) ? "Online" : "Last seen " + ago(tsMs(p.lastSeen)))));
+        row.append(av, info); row.onclick = () => openUserCard(uid, p); list.append(row);
+      });
+    };
+    sec("Online", on); sec("Offline", off);
+    if (!all.length) list.append(el("div", { class: "empty" }, q ? "Nobody matches that." : "No members yet."));
+  }
+  function openUserCard(uid, p){
+    p = p || profs[uid] || {};
+    avatarSmall($("ucAva"), p); if (isOnline(p)) $("ucAva").append(el("i", { class: "dot" }));
+    $("ucName").textContent = p.name || "@" + (p.username || "someone");
+    $("ucHandle").textContent = "@" + (p.username || "someone") + (uid === user.uid ? " (you)" : "");
+    const bits = [isOnline(p) ? "🟢 Online now" : p.lastSeen ? "Last seen " + ago(tsMs(p.lastSeen)) : "", p.joined ? "Joined " + fmtDate(p.joined) : "", isOG(uid) ? "⭐ OG member" : ""].filter(Boolean);
+    $("ucMeta").textContent = bits.join(" · ");
+    const me = uid === user.uid; $("ucMsg").hidden = $("ucBlock").hidden = me;
+    $("ucMsg").onclick = async () => { closeModal("userCard"); try { const r = await startDM(p.username); msgP.classList.remove("members"); $("membersP").hidden = true; openRoom(rooms.find(x => x.id === r.id) || r); } catch (e) { toast(e.message || chatErr(e)); } };
+    const blocked = isBlocked(uid); $("ucBlock").textContent = blocked ? "Unblock" : "🚫 Block";
+    $("ucBlock").onclick = () => { setBlocked(blocked ? blockedList().filter(b => b.uid !== uid) : blockedList().concat([{ uid, username: p.username || "" }])); closeModal("userCard"); toast((blocked ? "Unblocked @" : "Blocked @") + (p.username || "them")); };
+    showTimeoutAdmin(uid, p);
+    openModal("userCard");
+  }
+  function drawMe(){
+    const box = $("mMe"); if (!box || !user) return; box.innerHTML = "";
+    const av = el("span", { class: "rava" }); avatarSmall(av, { photo: profile.photo, username: profile.username || profile.name }); av.append(el("i", { class: "dot" }));
+    const prof = el("button", { type: "button", title: "Your profile" }, "⚙"); prof.onclick = () => { closeMessages(); openProfile(); };
+    box.append(av, el("b", null, profile.username ? "@" + profile.username : (profile.name || "You")), prof);
+  }
+  // Emoji picker
+  const EMOJI = "😀 😂 🥲 😍 😎 🤔 😭 😡 👍 👎 👏 🙏 🔥 💯 🎉 ❤️ 💀 😅 🤝 👀 ✅ ❌ 📚 🏆".split(" ");
+  $("emoPick").append(...EMOJI.map(e => { const b = el("button", { type: "button" }, e); b.onclick = () => { const i = $("roomIn"), p0 = i.selectionStart ?? i.value.length; i.value = i.value.slice(0, p0) + e + i.value.slice(i.selectionEnd ?? p0); i.focus(); i.selectionStart = i.selectionEnd = p0 + e.length; $("emoPick").hidden = true; }; return b; }));
+  $("emoBtn").onclick = e => { e.stopPropagation(); $("emoPick").hidden = !$("emoPick").hidden; };
+  document.addEventListener("click", e => { if (!e.target.closest("#emoPick")) $("emoPick").hidden = true; });
+
+  // Timeouts: the admin can stop someone posting in #general for a while (timeouts/{uid}.until; enforced by Firebase rules)
+  let myTimeout = 0, toUnsub = null, toTick = null;
+  function applyTimeout(){
+    const i = $("roomIn"), note = $("slowNote"); if (!i) return;
+    const on = curRoom && isPub(curRoom) && myTimeout > Date.now();
+    i.disabled = !!on;
+    if (on) { note.hidden = false; note.textContent = `⏱ You're timed out of #general until ${new Date(myTimeout).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}. You can still use DMs and groups.`; }
+    else if (note.textContent.startsWith("⏱")) note.hidden = true;
+  }
+  function watchTimeout(){
+    if (toUnsub) toUnsub();
+    toUnsub = fb.F.onSnapshot(fb.F.doc(fb.db, "timeouts", user.uid), d => { myTimeout = d.exists() ? tsMs(d.data().until) : 0; applyTimeout(); }, () => {});
+    clearInterval(toTick); toTick = setInterval(applyTimeout, 15e3);
+  }
+  async function showTimeoutAdmin(uid, p){
+    const box = $("ucAdmin"); box.hidden = !(isAdmin && uid !== user.uid); if (box.hidden) return;
+    let until = 0; try { const d = await fb.F.getDoc(fb.F.doc(fb.db, "timeouts", uid)); until = d.exists() ? tsMs(d.data().until) : 0; } catch {}
+    const active = until > Date.now();
+    $("ucToState").textContent = active ? `Timed out of #general until ${new Date(until).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.` : "Not timed out.";
+    $("ucToEnd").hidden = !active;
+    $("ucToGo").onclick = async () => {
+      const ms = Number($("ucToLen").value);
+      try { await fb.F.setDoc(fb.F.doc(fb.db, "timeouts", uid), { until: new Date(Date.now() + ms), by: user.uid, username: p.username || "" }); toast(`@${p.username || "user"} is timed out for ${$("ucToLen").selectedOptions[0].textContent}.`); showTimeoutAdmin(uid, p); }
+      catch (e) { toast("Couldn't time them out. Make sure the newest Firebase rules are published."); }
+    };
+    $("ucToEnd").onclick = async () => { try { await fb.F.deleteDoc(fb.F.doc(fb.db, "timeouts", uid)); toast(`Timeout ended for @${p.username || "user"}.`); showTimeoutAdmin(uid, p); } catch { toast("Couldn't end the timeout."); } };
+  }
+  function toggleMembers(show){
+    const on = show === undefined ? $("membersP").hidden : show;
+    $("membersP").hidden = !on; msgP.classList.toggle("members", on && window.innerWidth <= 760);
+    msgP.classList.toggle("withmembers", on);
+    if (on) { $("memSearch").value = ""; drawMembers(); }
+  }
   const msgCol = r => isPub(r) ? fb.F.collection(fb.db, "public", "everyone", "messages") : fb.F.collection(fb.db, "rooms", r.id, "messages");
   const msgRef = (r, id) => isPub(r) ? fb.F.doc(fb.db, "public", "everyone", "messages", id) : fb.F.doc(fb.db, "rooms", r.id, "messages", id);
   // Blocking hides someone's messages on this device (in #everyone and groups) and hides DMs from them
@@ -3972,7 +4219,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     note.append("Blocked: ");
     list.forEach((b, i) => { const x = el("button", { type: "button", class: "linkish" }, "@" + (b.username || "someone") + " (unblock)"); x.onclick = () => setBlocked(blockedList().filter(y => y.uid !== b.uid)); note.append(x); if (i < list.length - 1) note.append(" · "); });
   }
-  const tsMs = t => t && t.toMillis ? t.toMillis() : (typeof t === "number" ? t : 0);
+  const tsMs = t => t && t.toMillis ? t.toMillis() : t instanceof Date ? t.getTime() : (typeof t === "number" ? t : 0);
   const readKey = id => "qv-read-" + id;
   const lastRead = id => { try { return Number(localStorage.getItem(readKey(id)) || 0); } catch { return 0; } };
   const markRead = r => { try { localStorage.setItem(readKey(r.id), String(Math.max(Date.now(), tsMs(isPub(r) ? pubLatest && pubLatest.at : r.updatedAt)))); } catch {} };
@@ -3980,7 +4227,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     ? !!(pubLatest && user && pubLatest.uid !== user.uid && !isBlocked(pubLatest.uid) && tsMs(pubLatest.at) > lastRead("everyone") && !(curRoom && isPub(curRoom) && msgP.classList.contains("open")))
     : !!(r.lastBy && user && r.lastBy !== user.uid && tsMs(r.updatedAt) > lastRead(r.id) && !(curRoom && curRoom.id === r.id && msgP.classList.contains("open")));
   function roomTitle(r){
-    if (isPub(r)) return "# everyone";
+    if (isPub(r)) return "# general";
     if (r.type === "group") return r.name || "Group chat";
     const other = (r.members || []).find(u => u !== (user && user.uid));
     const info = (r.memberInfo || {})[other] || {};
@@ -3995,7 +4242,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
   function chatLogin(){
     chatLogout();
     if (!user || !fb) return;
-    chatStart = Date.now(); drawBlocked();
+    chatStart = Date.now(); drawBlocked(); startPresence(); watchTimeout();
     const { collection, query, where, onSnapshot, orderBy, limit } = fb.F;
     pubUnsub = onSnapshot(query(collection(fb.db, "public", "everyone", "messages"), orderBy("at", "desc"), limit(1)), snap => {
       const d = snap.docs[0]; pubLatest = d ? d.data() : null; drawRooms();
@@ -4017,7 +4264,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     }, e => { $("roomList").innerHTML = ""; $("roomList").append(el("div", { class: "empty" }, chatErr(e))); });
   }
   function chatLogout(){
-    if (roomsUnsub) roomsUnsub(); if (msgsUnsub) msgsUnsub(); if (pubUnsub) pubUnsub();
+    if (roomsUnsub) roomsUnsub(); if (msgsUnsub) msgsUnsub(); if (pubUnsub) pubUnsub(); if (profsUnsub) profsUnsub(); profsUnsub = null; if (toUnsub) toUnsub(); toUnsub = null; clearInterval(toTick); myTimeout = 0; clearInterval(presenceTimer); profs = {};
     roomsUnsub = msgsUnsub = pubUnsub = null; rooms = []; curRoom = null; curMsgs = []; roomsReady = false; pubLatest = null;
     msgBtn.classList.remove("has-unread"); msgP.classList.remove("open", "inroom");
   }
@@ -4027,13 +4274,14 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     const unread = visible.filter(isUnread).length + (isUnread(EVERYONE) ? 1 : 0);
     msgBtn.classList.toggle("has-unread", unread > 0);
     msgBtn.title = unread ? `Chat (${unread} unread)` : "Chat: #everyone, groups and DMs";
-    const section = t => list.append(el("div", { class: "rsec" }, t));
+    const section = (t, plus) => { const h = el("div", { class: "rsec" }, t); if (plus) { const b = el("button", { type: "button", title: plus[0], "aria-label": plus[0] }, "+"); b.onclick = plus[1]; h.append(b); } list.append(h); };
     const groups = visible.filter(r => r.type === "group"), dms = visible.filter(r => r.type !== "group");
-    section("Channels");
-    [EVERYONE].concat(groups.length ? [{ sec: "Group chats" }] : [], groups, [{ sec: "Direct messages" }], dms).forEach(r => {
-      if (r.sec) { section(r.sec); return; }
-      const row = el("button", { type: "button", class: "room" + (curRoom && curRoom.id === r.id ? " active" : "") + (isUnread(r) ? " unread" : "") });
-      const t = roomTitle(r);
+    section("Text channels");
+    [EVERYONE, { sec: "Group chats", plus: ["New group", () => showNew($("newGrpForm").hidden ? "group" : null)] }, ...groups,
+     { sec: "Direct messages", plus: ["New message", () => showNew($("newMsgForm").hidden ? "dm" : null)] }, ...dms].forEach(r => {
+      if (r.sec) { section(r.sec, r.plus); return; }
+      const row = el("button", { type: "button", class: "room" + (isPub(r) ? " chan" : "") + (curRoom && curRoom.id === r.id ? " active" : "") + (isUnread(r) ? " unread" : "") });
+      const t = isPub(r) ? "general" : roomTitle(r);
       row.append(el("span", { class: "rava" + (r.type === "group" ? " grp" : isPub(r) ? " pub" : "") }, isPub(r) ? "#" : r.type === "group" ? "👥" : (t.replace("@", "")[0] || "?").toUpperCase()));
       const sub = isPub(r) ? (pubLatest ? "@" + (pubLatest.username || "someone") + ": " + String(pubLatest.text || "").slice(0, 60) : "Live chat with everyone on Quorvyn")
         : (r.lastText || (r.type === "group" ? `${(r.members || []).length} members` : "Say hi 👋"));
@@ -4042,17 +4290,19 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
       row.onclick = () => openRoom(r);
       list.append(row);
     });
-    if (!dms.length) list.append(el("div", { class: "empty" }, "No DMs yet. Tap ✉️ New message to start one."));
+    if (!dms.length) list.append(el("div", { class: "empty" }, "No DMs yet. Tap + to message someone."));
+    drawMe();
   }
   function drawRoomHead(){
     const r = curRoom; if (!r) return;
     $("roomTitle").textContent = roomTitle(r);
     const names = (r.members || []).map(u => u === user.uid ? "you" : "@" + (((r.memberInfo || {})[u] || {}).username || "…"));
-    $("roomSub").textContent = isPub(r) ? `Live chat with everyone on Quorvyn · be kind · ${SLOW_SECS}-second slow mode`
+    $("roomSub").textContent = isPub(r) ? `Chat with everyone on Quorvyn · be kind · ${SLOW_SECS}-second slow mode`
       : r.type === "group" ? names.join(", ") : "Direct message · type @quorvyn to ask Quorvyn";
     $("roomAdd").hidden = $("roomLeave").hidden = r.type !== "group";
     $("roomIn").maxLength = isPub(r) ? PUB_MAX : 4000;
-    $("roomIn").placeholder = isPub(r) ? "Message #everyone…" : "Message…";
+    $("roomIn").placeholder = isPub(r) ? "Message #general" : "Message " + roomTitle(r);
+    applyTimeout();
   }
   function openRoom(r){
     if (msgsUnsub) msgsUnsub();
@@ -4075,17 +4325,27 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     const box = $("roomMsgs"), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
     box.innerHTML = "";
     const shown = curMsgs.filter(m => m.ai || !isBlocked(m.uid));
-    if (!shown.length) box.append(el("div", { class: "empty" }, isPub(curRoom) ? "Nobody's said anything yet. Say hi to everyone 👋" : curRoom.type === "group" ? "No messages yet. Say hi! Tip: type @quorvyn to ask Quorvyn something in the group." : "No messages yet. Say hi 👋"));
+    if (!shown.length) box.append(el("div", { class: "empty" }, isPub(curRoom) ? "This is the start of #general. Say hi to everyone 👋" : curRoom.type === "group" ? "No messages yet. Say hi! Tip: type @quorvyn to ask Quorvyn something in the group." : "No messages yet. Say hi 👋"));
     let lastDay = "";
     shown.forEach((m, k) => {
       const t = m.at && m.at.toDate ? m.at.toDate() : new Date();
       const day = t.toDateString();
       if (day !== lastDay) { box.append(el("div", { class: "mday" }, t.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }))); lastDay = day; }
-      const mine = m.uid === user.uid && !m.ai, prev = shown[k - 1];
+      const mine = m.uid === user.uid && !m.ai, prev = shown[k - 1], next = shown[k + 1];
       const sameAsPrev = prev && prev.uid === m.uid && !!prev.ai === !!m.ai && (tsMs(m.at) - tsMs(prev.at) < 5 * 60e3);
-      const row = el("div", { class: "mrow" + (mine ? " mine" : "") + (m.ai ? " bot" : "") });
-      if (!sameAsPrev && !mine) { const who = el("div", { class: "mwho" }, m.ai ? `Quorvyn ✨${m.askedBy ? " · asked by @" + m.askedBy : ""}` : "@" + (m.username || "someone")); who.append(el("span", { class: "mtime" }, t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))); row.append(who); }
-      const bub = el("div", { class: "mbub" });
+      const row = el("div", { class: "mrow" + (mine ? " mine" : "") + (m.ai ? " bot" : "") + (sameAsPrev ? "" : " first") });
+      const tm = t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      const dayWord = t.toDateString() === new Date().toDateString() ? "Today" : t.toDateString() === new Date(Date.now() - 864e5).toDateString() ? "Yesterday" : t.toLocaleDateString();
+      const prof = profs[m.uid] || { username: m.username };
+      if (!sameAsPrev) {
+        const av = el("button", { type: "button", class: "mav", "aria-label": "Profile" });
+        if (m.ai) av.textContent = ""; else { avatarSmall(av, prof, m.username); av.onclick = () => openUserCard(m.uid, prof); }
+        const hdr = el("div", { class: "mhdr" }), nm = el("button", { type: "button", class: "mname" }, m.ai ? "Quorvyn ✨" : (m.username || "someone"));
+        if (!m.ai) nm.onclick = () => openUserCard(m.uid, prof);
+        hdr.append(nm, el("span", { class: "mts" }, `${dayWord} at ${tm}${m.ai && m.askedBy ? " · asked by @" + m.askedBy : ""}`));
+        row.append(av, hdr);
+      } else row.append(el("span", { class: "mhov" }, tm));
+      const bub = el("div", { class: "mtext" });
       if (m.ai) bub.innerHTML = md(String(m.text || "")); else bub.textContent = m.text;
       bub.title = t.toLocaleString();
       row.append(bub);
@@ -4095,6 +4355,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
         if (confirm("Delete this message for everyone?")) fb.F.deleteDoc(msgRef(room, m.id)).catch(e => toast(chatErr(e)));
       });
       if (!mine && !m.ai) {
+        if (isAdmin && isPub(room)) act("⏱", "Time out @" + (m.username || "someone"), () => openUserCard(m.uid, prof));
         act("🚩", "Report message", () => reportMsg(room, m));
         act("🚫", "Block @" + (m.username || "someone"), () => {
           if (!confirm(`Block @${m.username || "this person"}? You won't see their messages or DMs on this device. You can unblock them in the chat sidebar.`)) return;
@@ -4134,17 +4395,18 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     if (isPub(room)) {
       const wait = Math.ceil((lastPubPost + SLOW_SECS * 1000 - Date.now()) / 1000);
       if (wait > 0) { slowTick(wait); return; }
-      if (text.length > PUB_MAX) { toast(`Messages in #everyone can be up to ${PUB_MAX} characters.`); return; }
+      if (text.length > PUB_MAX) { toast(`Messages in #general can be up to ${PUB_MAX} characters.`); return; }
     }
     $("roomIn").value = ""; $("roomIn").style.height = "auto";
     try { await postMsg(room, { text: text.slice(0, 4000) }, text); markStudied(); if (isPub(room)) slowTick(SLOW_SECS); }
     catch (err) { $("roomIn").value = text; toast(chatErr(err)); return; }
-    if (/@quorvyn\b/i.test(text)) { if (isPub(room)) toast("Quorvyn answers in groups and DMs, not in #everyone."); else askQuorvynInRoom(room, text); }
+    if (/@quorvyn\b/i.test(text)) { if (isPub(room)) toast("Quorvyn answers in groups and DMs, not in #general."); else askQuorvynInRoom(room, text); }
   });
   let slowTimer = null;
   function slowTick(n){
     clearInterval(slowTimer); const note = $("slowNote");
-    const show = () => { if (n <= 0 || !curRoom || !isPub(curRoom)) { note.hidden = true; clearInterval(slowTimer); return; } note.hidden = false; note.textContent = `🐢 Slow mode: you can send again in ${n}s`; n--; };
+    const show = () => { if (myTimeout > Date.now() && curRoom && isPub(curRoom)) { clearInterval(slowTimer); applyTimeout(); return; }
+      if (n <= 0 || !curRoom || !isPub(curRoom)) { note.hidden = true; clearInterval(slowTimer); return; } note.hidden = false; note.textContent = `🐢 Slow mode: you can send again in ${n}s`; n--; };
     show(); slowTimer = setInterval(show, 1000);
   }
   async function reportMsg(room, m){
@@ -4162,7 +4424,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
   $("roomIn").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("roomForm").requestSubmit(); } });
   $("roomIn").addEventListener("input", e => { e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 140) + "px"; });
   async function askQuorvynInRoom(room, text){
-    const typing = el("div", { class: "mrow bot" }); typing.append(el("div", { class: "mwho" }, "Quorvyn ✨"), el("div", { class: "mbub thinking-txt" }, "Thinking…"));
+    const typing = el("div", { class: "mrow bot first" }); { const hdr = el("div", { class: "mhdr" }); hdr.append(el("span", { class: "mname" }, "Quorvyn ✨")); typing.append(el("span", { class: "mav" }), hdr, el("div", { class: "mtext thinking-txt" }, "Thinking…")); }
     if (curRoom && curRoom.id === room.id) { $("roomMsgs").append(typing); $("roomMsgs").scrollTop = $("roomMsgs").scrollHeight; }
     const lines = curMsgs.slice(-20).map(m => `${m.ai ? "Quorvyn" : "@" + (m.username || "someone")}: ${String(m.text || "").slice(0, 400)}`);
     if (!curMsgs.length || curMsgs[curMsgs.length - 1].text !== text) lines.push(`@${profile.username}: ${text}`);
@@ -4249,6 +4511,10 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     } catch (e) { toast(chatErr(e)); }
   };
   $("roomBack").onclick = () => { msgP.classList.remove("inroom"); };
+  $("membersBtn").onclick = () => toggleMembers();
+  $("membersClose").onclick = () => toggleMembers(false);
+  $("memSearch").addEventListener("input", drawMembers);
+  setInterval(() => { if (!$("membersP").hidden) drawMembers(); }, 60e3);   // keep "online" dots fresh
   function openMessages(){
     hidePops(); closeMenu();
     if (!user) { setMode(false); $("authSub").textContent = "Sign in (or create an account) to chat with everyone, make group chats and send DMs."; openModal("authModal"); return; }

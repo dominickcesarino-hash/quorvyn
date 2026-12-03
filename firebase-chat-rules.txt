@@ -59,30 +59,34 @@ says it can't find a username that exists, add this too:
 (If you already have a "match /usernames/{name}" block, leave yours as is.)
 
 
-QUORVYN LIVE CHAT (#everyone): MORE RULES TO ADD
-================================================
+QUORVYN LIVE CHAT (#general): RULES (NEWEST VERSION)
+=====================================================
 
-#everyone (the public live chat), slow mode and message reports need these rules.
-Add them the same way as above (Firestore Database > Rules, paste right AFTER
-"match /databases/{database}/documents {", then Publish).
+#general (the public chat, stored as "everyone"), slow mode, reports, timeouts and
+the members list need these rules.
 
-BEFORE YOU PASTE: replace PASTE_YOUR_USER_ID with your own user ID. Find it in
-Quorvyn: sign in > your name > Profile (it's the long code near the bottom).
-That's what lets you, and only you, delete anyone's message and see reports.
+IF YOU ALREADY ADDED AN EARLIER VERSION OF THIS BLOCK: in Firebase, delete it first.
+It starts at "// ---- Quorvyn live chat" and ends after the "match /reports/{id}" block's
+closing "}". Then paste this whole block in the same place. (Two copies would clash.)
+
+Paste right AFTER "match /databases/{database}/documents {", then Publish.
+Replace PASTE_YOUR_USER_ID with your own user ID (Quorvyn > your name > Profile > Copy).
 
 --------------------------------------------------------------------------
-    // ---- Quorvyn live chat: #everyone, slow mode and reports ----
+    // ---- Quorvyn live chat: #general, slow mode, reports, timeouts, members ----
     function qvAdmin() {
       return request.auth != null && request.auth.uid == "PASTE_YOUR_USER_ID";
     }
+    function qvNotTimedOut() {
+      return !exists(/databases/$(database)/documents/timeouts/$(request.auth.uid))
+        || get(/databases/$(database)/documents/timeouts/$(request.auth.uid)).data.until < request.time;
+    }
     match /public/{channel}/messages/{msgId} {
-      // Any signed-in member can read #everyone
       allow read: if request.auth != null;
-      // Post: signed in, not banned, under your own username, max 500 characters,
-      // and only together with a slow-mode stamp (one message every 5 seconds)
       allow create: if request.auth != null
         && channel == "everyone"
         && !exists(/databases/$(database)/documents/banned/$(request.auth.uid))
+        && qvNotTimedOut()
         && request.resource.data.keys().hasOnly(['uid', 'username', 'text', 'at'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.username is string
@@ -92,11 +96,9 @@ That's what lets you, and only you, delete anyone's message and see reports.
         && request.resource.data.text.size() <= 500
         && request.resource.data.at == request.time
         && getAfter(/databases/$(database)/documents/slow/$(request.auth.uid)).data.at == request.time;
-      // Delete your own message; the admin can delete any message
       allow delete: if request.auth != null
         && (resource.data.uid == request.auth.uid || qvAdmin());
     }
-    // Slow mode: your "last posted" time can only move forward 5+ seconds at a time
     match /slow/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
@@ -104,7 +106,6 @@ That's what lets you, and only you, delete anyone's message and see reports.
         && request.resource.data.at == request.time
         && (resource == null || request.time > resource.data.at + duration.value(5, 's'));
     }
-    // Reports: anyone signed in can report; only the admin can read and clear them
     match /reports/{id} {
       allow create: if request.auth != null
         && request.resource.data.by == request.auth.uid
@@ -113,5 +114,21 @@ That's what lets you, and only you, delete anyone's message and see reports.
         && request.resource.data.reason is string
         && request.resource.data.reason.size() <= 200;
       allow read, delete: if qvAdmin();
+    }
+    // Timeouts: only the admin sets them; you can see your own
+    match /timeouts/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || qvAdmin());
+      allow write: if qvAdmin();
+    }
+    // Members list: public profile cards (@username, name, photo, joined, last seen)
+    match /profiles/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['username', 'name', 'photo', 'joined', 'lastSeen'])
+        && request.resource.data.username is string && request.resource.data.username.size() <= 20
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.photo is string && request.resource.data.photo.size() <= 60000
+        && request.resource.data.lastSeen == request.time;
+      allow delete: if request.auth != null && (request.auth.uid == uid || qvAdmin());
     }
 --------------------------------------------------------------------------
