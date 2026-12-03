@@ -758,10 +758,177 @@
   :root[data-theme="light"] .card.instant .ires{background-image:linear-gradient(90deg,#0089b3,#6d3cff,#d62f8c)}
   :root[data-theme="light"] .modal input[type=date]{color-scheme:light}
   @media print{ .msgp,.cdrow{display:none!important} }
+
+  /* ================= Midnight app shell (left icon bar + Home / Chat / AI / Study / Browse) ================= */
+  :root{--bg:#1b1727; --panel:#221d33; --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.09); --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14)}
+  body{background:#1b1727}
+  .aurora{display:none}
+  .modal{background:#221d33!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; border-color:rgba(255,255,255,.08)!important; border-radius:18px!important}
+  .overlay{background:rgba(5,4,10,.65)}
+  .amenu,.pop{background:#221d33!important; backdrop-filter:none!important; border-color:rgba(255,255,255,.08)!important}
+  .navL,.navR{background:#221d33!important; backdrop-filter:none!important; border-color:rgba(255,255,255,.08)!important}
+
+  .rail{position:fixed; left:0; top:0; bottom:0; width:72px; z-index:46; background:#0e0c15; display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 0}
+  .rail .rlogo{width:44px; height:44px; border-radius:50%; background:conic-gradient(from 200deg,var(--cyan),var(--violet),var(--pink),var(--peach),var(--cyan)); box-shadow:0 0 18px rgba(140,90,255,.45); margin-bottom:6px; border:none; cursor:pointer}
+  .rail .rsep{width:32px; height:2px; border-radius:2px; background:#2a2440; margin:4px 0 8px}
+  .rail .rb{display:flex; flex-direction:column; align-items:center; gap:3px; background:none; border:none; color:#8d86a8; font:inherit; font-size:10px; cursor:pointer; position:relative; padding:0; margin-bottom:6px}
+  .rail .rb i{font-style:normal; width:48px; height:48px; border-radius:16px; background:#221d33; display:grid; place-items:center; font-size:21px; transition:border-radius .15s, background .15s}
+  .rail .rb:hover i{border-radius:14px; background:#2c2542}
+  .rail .rb.on{color:#fff} .rail .rb.on i{background:var(--violet); border-radius:14px}
+  .rail .rb.on:before{content:""; position:absolute; left:-12px; top:8px; width:4px; height:32px; border-radius:0 4px 4px 0; background:#fff}
+  .rail .rb .rdot{position:absolute; right:10px; top:2px; width:10px; height:10px; border-radius:50%; background:var(--pink); box-shadow:0 0 0 3px #0e0c15}
+  .rail .rme{margin-top:auto; width:44px; height:44px; border-radius:50%; border:none; padding:0; cursor:pointer; display:grid; place-items:center; color:#fff; font-weight:700; font-size:16px; overflow:hidden;
+    background:linear-gradient(135deg,var(--pink),var(--violet))}
+  .rail .rme img{width:100%; height:100%; object-fit:cover}
+  .rail .rme.guest{background:#221d33; font-size:20px}
+
+  body.shell main#scroller{margin-left:72px}
+  body.shell .dock,body.shell .topfade{left:72px}
+  body.shell .navL{left:86px}
+  body.shell .wx{left:86px}
+  @media (max-width:760px){ body.shell .wx{left:auto} }
+  body.shell #msgBtn,body.shell #searchBtn,body.shell #toolsBtn,body.shell #acctBtn{display:none!important}
+  body.shell .amenu#acctMenu{position:fixed; left:84px; right:auto; top:auto; bottom:14px}
+  body.shell .msgp{left:72px}
+  body.shell .msgp #msgClose{display:none}
+  body.shell:not([data-view="ai"]) main#scroller,body.shell:not([data-view="ai"]) .dock,body.shell:not([data-view="ai"]) .topfade,
+  body.shell:not([data-view="ai"]) .navL,body.shell:not([data-view="ai"]) .navR{display:none!important}
+
+  .view{position:fixed; left:72px; right:0; top:0; bottom:0; z-index:30; overflow-y:auto; background:#1b1727; display:none}
+  body[data-view="home"] #vHome,body[data-view="study"] #vStudy,body[data-view="browse"] #vBrowse{display:block}
+  .vin{max-width:1100px; margin:0 auto; padding:30px 32px 60px}
+  .view h1{margin:0 0 4px; font-size:27px; letter-spacing:-.02em; font-weight:700}
+  .view .vsub{color:#8d86a8; margin:0 0 22px; font-size:15px}
+  .hgrid{display:grid; grid-template-columns:1.35fr 1fr; gap:16px}
+  .hcard{background:#221d33; border:1px solid rgba(255,255,255,.05); border-radius:14px; padding:16px 18px}
+  .hcard h4{margin:0 0 12px; font-size:12.5px; letter-spacing:.09em; color:#c6a8ff; font-weight:700; display:flex; justify-content:space-between; align-items:center}
+  .hcard h4 button{background:none; border:none; color:#8d86a8; font:inherit; font-size:12px; letter-spacing:0; cursor:pointer} .hcard h4 button:hover{color:#fff}
+  .hmsg{display:flex; gap:10px; margin-bottom:12px; font-size:14px; line-height:1.4}
+  .hmsg .av,.hdm .av{width:34px; height:34px; border-radius:50%; flex:none; display:grid; place-items:center; color:#fff; font-weight:700; background:linear-gradient(135deg,var(--pink),var(--violet)); overflow:hidden}
+  .hmsg .av img,.hdm .av img{width:100%; height:100%; object-fit:cover}
+  .hmsg b{color:#fff} .hmsg small{color:#7f7899; margin-left:4px} .hmsg div{min-width:0; overflow-wrap:anywhere}
+  .hask{display:flex; gap:8px; margin-top:6px}
+  .hask input{flex:1; min-width:0; background:#262036; border:1px solid rgba(255,255,255,.08); color:var(--text); border-radius:10px; padding:11px 14px; font:inherit; font-size:14.5px; outline:none}
+  .hask input:focus{border-color:rgba(198,168,255,.5)}
+  .hask button,.hbtn{background:var(--violet); border:none; color:#fff; border-radius:10px; padding:0 16px; font:inherit; font-weight:600; font-size:14px; cursor:pointer; min-height:42px}
+  .htodo{display:flex; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.05); font-size:14px}
+  .htodo:last-child{border-bottom:none}
+  .htodo .box{width:18px; height:18px; border-radius:5px; border:2px solid var(--violet); flex:none; background:none; cursor:pointer; padding:0}
+  .htodo .due{margin-left:auto; font-size:12px; color:#8d86a8; white-space:nowrap} .htodo .due.late,.htodo .due.soon{color:#ff8a9a}
+  .hempty{color:#8d86a8; font-size:14px; padding:6px 0}
+  .qa{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px}
+  .qa button{background:#221d33; border:1px solid rgba(255,255,255,.05); border-radius:12px; padding:16px; color:var(--text); font:inherit; font-size:14px; font-weight:600; text-align:left; cursor:pointer}
+  .qa button:hover{background:#2a2440}
+  .qa span{display:block; font-size:24px; margin-bottom:8px}
+  .hdm{display:flex; gap:10px; align-items:center; padding:7px 0; font-size:14px; cursor:pointer; border:none; background:none; color:var(--text); width:100%; text-align:left; font-family:inherit}
+  .hdm small{display:block; color:#8d86a8; font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .hdm > span:last-child{min-width:0}
+  .sgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px}
+  .stile{background:#221d33; border:1px solid rgba(255,255,255,.05); border-radius:14px; padding:18px; text-align:left; color:var(--text); font:inherit; cursor:pointer}
+  .stile:hover{background:#2a2440}
+  .stile span{display:block; font-size:26px; margin-bottom:10px} .stile b{display:block; font-size:15.5px; margin-bottom:4px} .stile small{color:#8d86a8; font-size:13px; line-height:1.4}
+  .stile .cnt{float:right; font-size:12px; color:#c6a8ff; background:rgba(198,168,255,.12); padding:2px 8px; border-radius:6px; margin-top:2px}
+  .bbar{display:flex; gap:8px; margin-bottom:12px}
+  .bbar input{flex:1; min-width:0; background:#262036; border:1px solid rgba(255,255,255,.08); color:var(--text); border-radius:10px; padding:12px 14px; font:inherit; font-size:15px; outline:none}
+  .bres{display:grid; gap:8px; margin:14px 0}
+  .bres button{background:#221d33; border:1px solid rgba(255,255,255,.05); border-radius:12px; padding:12px 14px; text-align:left; color:var(--text); font:inherit; cursor:pointer}
+  .bres button:hover{background:#2a2440} .bres b{display:block; font-size:15px} .bres small{color:#a8a1c7; font-size:13px; line-height:1.45}
+  .bweb{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:#8d86a8; font-size:13.5px}
+  .bweb button{background:#262036; border:1px solid rgba(255,255,255,.08); color:var(--text); border-radius:999px; padding:7px 13px; font:inherit; font-size:13px; cursor:pointer}
+  .bview{display:none; flex-direction:column; height:calc(100vh - 150px); min-height:380px; margin-top:12px; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.08); background:#fff}
+  .bview.on{display:flex}
+  .bvbar{display:flex; gap:8px; align-items:center; padding:8px 10px; background:#221d33; color:#c9c3e6; font-size:13px}
+  .bvbar b{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#fff}
+  .bvbar button{background:#2c2542; border:none; color:#fff; border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer}
+  .bview iframe{flex:1; border:0; width:100%; background:#fff}
+  .bnote{font-size:12.5px; color:#8d86a8; margin-top:8px}
+  .vguest{background:#221d33; border-radius:14px; padding:22px; text-align:center; color:#a8a1c7}
+
+  @media (max-width:760px){
+    .rail{top:auto; right:0; width:auto; height:62px; flex-direction:row; justify-content:space-around; padding:6px 4px; gap:0}
+    .rail .rlogo,.rail .rsep{display:none}
+    .rail .rb{margin:0} .rail .rb i{width:40px; height:36px; border-radius:12px; font-size:18px}
+    .rail .rb.on:before{display:none}
+    .rail .rme{margin:0; width:36px; height:36px; font-size:14px}
+    body.shell main#scroller{margin-left:0; padding-bottom:62px}
+    body.shell .dock{left:0; bottom:62px} body.shell .topfade{left:0}
+    body.shell .navL{left:14px}
+    body.shell .amenu#acctMenu{left:auto; right:10px; bottom:72px}
+    body.shell .msgp{left:0; bottom:62px}
+    .view{left:0; bottom:62px}
+    .vin{padding:20px 16px 40px}
+    .hgrid{grid-template-columns:1fr} .qa{grid-template-columns:1fr 1fr}
+    .bview{height:calc(100vh - 230px)}
+  }
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<nav class="rail" id="rail" aria-label="Quorvyn">
+  <button class="rlogo" type="button" data-view="home" title="Quorvyn home" aria-label="Quorvyn home"></button>
+  <div class="rsep"></div>
+  <button class="rb" type="button" data-view="home"><i>🏠</i>Home</button>
+  <button class="rb" type="button" data-view="chat"><i>💬</i>Chat<span class="rdot" id="railDot" hidden></span></button>
+  <button class="rb" type="button" data-view="ai"><i>✨</i>AI</button>
+  <button class="rb" type="button" data-view="study"><i>📚</i>Study</button>
+  <button class="rb" type="button" data-view="browse"><i>🌐</i>Browse</button>
+  <button class="rme guest" id="railMe" type="button" title="Sign in" aria-label="Your account">👤</button>
+</nav>
+
+<section class="view" id="vHome" aria-label="Home">
+  <div class="vin">
+    <h1 id="hGreet">Welcome to Quorvyn 👋</h1>
+    <p class="vsub" id="hSub">Chat with friends, study smarter, or ask Quorvyn anything.</p>
+    <div class="hgrid">
+      <div class="hcard"><h4><span id="hGenTitle"># GENERAL</span><button type="button" id="hOpenChat">Open chat →</button></h4>
+        <div id="hGeneral"></div>
+        <form class="hask" id="hGenForm"><input id="hGenIn" maxlength="500" placeholder="Message #general" autocomplete="off"><button type="submit">Send</button></form>
+      </div>
+      <div class="hcard"><h4><span>YOUR DAY</span><button type="button" id="hOpenTasks">All to-dos →</button></h4><div id="hDay"></div></div>
+    </div>
+    <div class="qa">
+      <button type="button" data-go="ai"><span>✨</span>Ask Quorvyn AI</button>
+      <button type="button" data-go="cards"><span>🃏</span>Make flashcards</button>
+      <button type="button" data-go="quiz"><span>🧠</span>Quiz me</button>
+      <button type="button" data-go="browse"><span>🌐</span>Browse the web</button>
+    </div>
+    <div class="hgrid" style="margin-top:16px">
+      <div class="hcard"><h4><span>DIRECT MESSAGES</span><button type="button" id="hOpenDms">All chats →</button></h4><div id="hDms"></div></div>
+      <div class="hcard"><h4><span>STUDY</span><button type="button" data-go="study">Study tools →</button></h4><div id="hStudy"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="vStudy" aria-label="Study">
+  <div class="vin">
+    <h1>📚 Study</h1>
+    <p class="vsub">Flashcards, quizzes, to-dos and focus tools. Quorvyn's AI can make decks and quizzes for you.</p>
+    <div class="sgrid">
+      <button class="stile" type="button" data-go="cards"><span>🃏</span><b>Flashcards <em class="cnt" id="sDecks"></em></b><small>Make a deck from any topic or notes, then study it.</small></button>
+      <button class="stile" type="button" data-go="quiz"><span>🧠</span><b>Quiz me</b><small>5-question quizzes on anything, easy to hard.</small></button>
+      <button class="stile" type="button" data-go="tasks"><span>✅</span><b>To-do list <em class="cnt" id="sTasks"></em></b><small>Homework and tasks with due dates and reminders.</small></button>
+      <button class="stile" type="button" data-go="timer"><span>⏱</span><b>Focus timer</b><small>Work in focused sessions with breaks.</small></button>
+      <button class="stile" type="button" data-go="countdown"><span>⏳</span><b>Countdowns</b><small>Days until tests, breaks and birthdays.</small></button>
+      <button class="stile" type="button" data-go="write"><span>✍️</span><b>Writing helper</b><small>Fix grammar, shorten, or make it sound better.</small></button>
+      <button class="stile" type="button" data-go="translate"><span>🌍</span><b>Translator</b><small>Translate a live conversation, both ways.</small></button>
+      <button class="stile" type="button" data-go="stars"><span>⭐</span><b>Starred</b><small>Answers you saved from Quorvyn.</small></button>
+      <button class="stile" type="button" data-go="tutor"><span>🧑‍🏫</span><b>Hints, not answers <em class="cnt" id="sTutor"></em></b><small>Quorvyn guides you step by step instead.</small></button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="vBrowse" aria-label="Browse">
+  <div class="vin">
+    <h1>🌐 Browse</h1>
+    <p class="vsub">Search, read Wikipedia right here, or open a website.</p>
+    <form class="bbar" id="bForm"><input id="bQ" placeholder="Search anything, or type a website like nasa.gov" autocomplete="off" enterkeyhint="search"><button class="hbtn" type="submit">Go</button></form>
+    <div class="bweb" id="bWeb" hidden></div>
+    <div class="bres" id="bRes"></div>
+    <div class="bview" id="bView"><div class="bvbar"><button type="button" id="bBack">← Back</button><b id="bTitle"></b><button type="button" id="bNewTab">Open in new tab ↗</button></div><iframe id="bFrame" title="Web page" referrerpolicy="no-referrer"></iframe></div>
+    <p class="bnote" id="bNote"></p>
+  </div>
+</section>
 
 <nav class="navL">
   <button class="navic" id="histBtn" title="Your chats" aria-label="Your chats" hidden>☰</button>
@@ -4102,7 +4269,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
   // #everyone: one live public channel for every signed-in member (see firebase-chat-rules.txt)
   const EVERYONE = { id: "everyone", type: "public", name: "everyone", members: [] };
   const PUB_MAX = 500, SLOW_SECS = 5;
-  let pubUnsub = null, pubLatest = null, lastPubPost = 0;
+  let pubUnsub = null, pubLatest = null, lastPubPost = 0, pubRecent = [];
   const isPub = r => r && r.type === "public";
   // Public profiles (profiles/{uid}): @username, name, photo, joined, lastSeen. Used for the members list,
   // profile cards and the little name tags under messages. "Online" = active in the last 3 minutes.
@@ -4244,8 +4411,9 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     if (!user || !fb) return;
     chatStart = Date.now(); drawBlocked(); startPresence(); watchTimeout();
     const { collection, query, where, onSnapshot, orderBy, limit } = fb.F;
-    pubUnsub = onSnapshot(query(collection(fb.db, "public", "everyone", "messages"), orderBy("at", "desc"), limit(1)), snap => {
-      const d = snap.docs[0]; pubLatest = d ? d.data() : null; drawRooms();
+    pubUnsub = onSnapshot(query(collection(fb.db, "public", "everyone", "messages"), orderBy("at", "desc"), limit(4)), snap => {
+      pubRecent = snap.docs.map(d => ({ id: d.id, ...d.data() })); const d = snap.docs[0]; pubLatest = d ? d.data() : null; drawRooms();
+      if (typeof drawHome === "function") drawHome();
     }, () => {});
     roomsUnsub = onSnapshot(query(collection(fb.db, "rooms"), where("members", "array-contains", user.uid)), snap => {
       const before = new Map(rooms.map(r => [r.id, tsMs(r.updatedAt)]));
@@ -4265,7 +4433,7 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
   }
   function chatLogout(){
     if (roomsUnsub) roomsUnsub(); if (msgsUnsub) msgsUnsub(); if (pubUnsub) pubUnsub(); if (profsUnsub) profsUnsub(); profsUnsub = null; if (toUnsub) toUnsub(); toUnsub = null; clearInterval(toTick); myTimeout = 0; clearInterval(presenceTimer); profs = {};
-    roomsUnsub = msgsUnsub = pubUnsub = null; rooms = []; curRoom = null; curMsgs = []; roomsReady = false; pubLatest = null;
+    roomsUnsub = msgsUnsub = pubUnsub = null; rooms = []; curRoom = null; curMsgs = []; roomsReady = false; pubLatest = null; pubRecent = [];
     msgBtn.classList.remove("has-unread"); msgP.classList.remove("open", "inroom");
   }
   function drawRooms(){
@@ -4273,6 +4441,8 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
     const visible = rooms.filter(r => !(r.type === "dm" && (r.members || []).some(u => u !== (user && user.uid) && isBlocked(u))));
     const unread = visible.filter(isUnread).length + (isUnread(EVERYONE) ? 1 : 0);
     msgBtn.classList.toggle("has-unread", unread > 0);
+    { const rd = document.getElementById("railDot"); if (rd) rd.hidden = !unread; }
+    if (typeof drawHome === "function" && document.body.dataset.view === "home") setTimeout(drawHome, 0);
     msgBtn.title = unread ? `Chat (${unread} unread)` : "Chat: #everyone, groups and DMs";
     const section = (t, plus) => { const h = el("div", { class: "rsec" }, t); if (plus) { const b = el("button", { type: "button", title: plus[0], "aria-label": plus[0] }, "+"); b.onclick = plus[1]; h.append(b); } list.append(h); };
     const groups = visible.filter(r => r.type === "group"), dms = visible.filter(r => r.type !== "group");
@@ -4535,6 +4705,184 @@ return { buildChatRequest, allowanceKind, readChatReply, TTS_MODELS, buildTtsPay
   document.querySelectorAll("[data-tool2]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); hidePops(); toolMap[b.dataset.tool2](); }));
   renderCountdowns();
   setInterval(renderCountdowns, 60 * 60e3);
+
+
+  // =====================================================================
+  // ---------- Midnight app shell: Home / Chat / AI / Study / Browse ----------
+  // =====================================================================
+  document.body.classList.add("shell");
+  let view = "home";
+  function setView(v){
+    if (v === "chat") {
+      if (!user) { setMode(false); $("authSub").textContent = "Sign in (or create an account) to chat in #general, make group chats and send DMs."; openModal("authModal"); return; }
+      openMessages(); if (!msgP.classList.contains("open")) return;
+    } else if (msgP.classList.contains("open")) { msgP.classList.remove("open"); drawRooms(); }
+    view = v; document.body.dataset.view = v;
+    try { localStorage.setItem("qv-view", v); } catch {}
+    document.querySelectorAll("#rail .rb").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+    hidePops(); closeMenu();
+    if (v === "home") drawHome();
+    if (v === "study") drawStudy();
+    if (v === "ai") setTimeout(() => input.focus(), 50);
+    if (v === "browse") setTimeout(() => $("bQ").focus(), 50);
+  }
+  document.querySelectorAll("#rail [data-view]").forEach(b => b.onclick = () => setView(b.dataset.view));
+  // Closing chat (Escape) goes back Home
+  const _closeMessages = closeMessages;
+  closeMessages = function(){ _closeMessages(); if (view === "chat") setView("home"); };
+  $("railMe").onclick = e => { e.stopPropagation(); if (!user) { setMode(false); openModal("authModal"); return; } acctBtn.click(); };
+  function drawRailMe(){
+    const b = $("railMe"); b.innerHTML = "";
+    if (!user) { b.className = "rme guest"; b.textContent = "👤"; b.title = "Sign in"; return; }
+    b.className = "rme"; b.title = profile.username ? "@" + profile.username : "Your account";
+    if (profile.photo) { const im = document.createElement("img"); im.src = profile.photo; im.alt = ""; b.append(im); }
+    else b.textContent = ((profile.username || profile.name || "?")[0] || "?").toUpperCase();
+  }
+
+  // Shortcuts used by Home quick actions and Study tiles
+  function go(what){
+    const tools = { cards: () => openCards(), quiz: () => openQuiz(), tasks: () => openTasks(), timer: () => setTimeout(toggleTimer, 0),
+      countdown: () => openCountdowns(), write: () => openWrite(), translate: () => openTranslate(),
+      stars: () => { renderStars(); openModal("starsModal"); },
+      tutor: () => { setTutor(!tutorOn); toast(tutorOn ? "🧑‍🏫 Hints mode on: Quorvyn will guide you step by step." : "Hints mode off.", 2500); drawStudy(); } };
+    if (tools[what]) tools[what](); else setView(what);
+  }
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); go(b.dataset.go); }));
+
+  // ---- Home ----
+  function partOfDay(){ const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
+  function homeAv(p, fallback){ const a = el("span", { class: "av" }); avatarSmall(a, p, fallback); return a; }
+  function drawHome(){
+    if (view !== "home") return;
+    const first = String(profile.name || "").split(" ")[0];
+    $("hGreet").textContent = `${partOfDay()}${user && first ? ", " + first : ""} 👋`;
+    $("hSub").textContent = user ? "Here's what's happening on Quorvyn." : "Chat with friends, study smarter, or ask Quorvyn anything. Sign in to join the chat.";
+    // #general preview
+    const g = $("hGeneral"); g.innerHTML = "";
+    const online = Object.values(profs).filter(isOnline).length;
+    $("hGenTitle").textContent = "# GENERAL" + (online ? ` · ${online} ONLINE` : "");
+    if (!user) g.append(el("div", { class: "hempty" }, "Sign in to see and join #general."));
+    else if (!pubRecent.length) g.append(el("div", { class: "hempty" }, "Nobody's said anything yet. Say hi 👋"));
+    else pubRecent.filter(m => !isBlocked(m.uid)).slice(0, 4).reverse().forEach(m => {
+      const t = m.at && m.at.toDate ? m.at.toDate() : new Date();
+      const row = el("div", { class: "hmsg" }), body = el("div");
+      body.append(el("b", null, m.username || "someone"), el("small", null, t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })), el("br"), document.createTextNode(m.text || ""));
+      row.append(homeAv(profs[m.uid], m.username), body); g.append(row);
+    });
+    $("hGenIn").disabled = !user; $("hGenIn").placeholder = user ? "Message #general" : "Sign in to chat";
+    // Your day: open to-dos + next countdown
+    const d = $("hDay"); d.innerHTML = "";
+    const open = sortedTasks().filter(t => !t.done).slice(0, 4);
+    if (!open.length) d.append(el("div", { class: "hempty" }, "Nothing due. Add homework with All to-dos, or ask Quorvyn to add it."));
+    open.forEach(t => {
+      const row = el("div", { class: "htodo" }), box = el("button", { type: "button", class: "box", title: "Mark done", "aria-label": "Mark done" });
+      box.onclick = () => { t.done = true; saveStudy(); renderTasks(); renderToday(); drawHome(); toast("✅ Done: " + t.text); };
+      const dt = dueText(t);
+      row.append(box, el("span", null, t.text), el("span", { class: "due " + (dt.cls || "") }, t.due ? dt.text : ""));
+      d.append(row);
+    });
+    const cds = (study.countdowns || []).map(c => ({ c, n: cdNext(c) })).filter(x => x.n && x.n.days >= 0).sort((a, b) => a.n.days - b.n.days);
+    if (cds[0]) { const row = el("div", { class: "htodo" }); row.append(el("span", null, `${cds[0].c.emoji || "⏳"} ${cds[0].c.name || "Countdown"}`), el("span", { class: "due" }, cdText(cds[0].c))); d.append(row); }
+    // DMs and groups
+    const dm = $("hDms"); dm.innerHTML = "";
+    const convs = rooms.filter(r => !(r.type === "dm" && (r.members || []).some(u => u !== (user && user.uid) && isBlocked(u)))).slice(0, 4);
+    if (!user) dm.append(el("div", { class: "hempty" }, "Sign in to message friends."));
+    else if (!convs.length) dm.append(el("div", { class: "hempty" }, "No conversations yet. Open chat and tap + next to Direct messages."));
+    convs.forEach(r => {
+      const b = el("button", { type: "button", class: "hdm" }), other = (r.members || []).find(u => u !== user.uid);
+      const txt = el("span"); txt.append(el("b", null, roomTitle(r) + (isUnread(r) ? "  •" : "")), el("small", null, r.lastText || "Say hi 👋"));
+      b.append(r.type === "group" ? Object.assign(el("span", { class: "av" }), { textContent: "👥" }) : homeAv(profs[other], roomTitle(r).replace("@", "")), txt);
+      b.onclick = () => { setView("chat"); if (msgP.classList.contains("open")) openRoom(r); };
+      dm.append(b);
+    });
+    // Study summary
+    const st = $("hStudy"); st.innerHTML = "";
+    const decks = [...(study.decks || [])].sort((a, b) => (b.used || b.created) - (a.used || a.created)).slice(0, 3);
+    if (!decks.length) st.append(el("div", { class: "hempty" }, "No flashcard decks yet. Tap Make flashcards and Quorvyn builds one from any topic."));
+    decks.forEach(dk => { const b = el("button", { type: "button", class: "hdm" }); const txt = el("span"); txt.append(el("b", null, "🃏 " + dk.title), el("small", null, `${dk.cards.length} cards`)); b.append(txt); b.onclick = () => openCards(); st.append(b); });
+  }
+  $("hOpenChat").onclick = () => { setView("chat"); if (msgP.classList.contains("open")) openRoom(EVERYONE); };
+  $("hOpenDms").onclick = () => setView("chat");
+  $("hOpenTasks").onclick = () => openTasks();
+  $("hGenForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const text = $("hGenIn").value.trim(); if (!text) return;
+    if (!user) { setMode(false); openModal("authModal"); return; }
+    if (!profile.username) { toast("Pick a username in your profile first."); return; }
+    if (myTimeout > Date.now()) { toast("You're timed out of #general for now."); return; }
+    const wait = Math.ceil((lastPubPost + SLOW_SECS * 1000 - Date.now()) / 1000);
+    if (wait > 0) { toast(`🐢 Slow mode: wait ${wait}s`); return; }
+    $("hGenIn").value = "";
+    try { await postMsg(EVERYONE, { text: text.slice(0, PUB_MAX) }, text); } catch (err) { $("hGenIn").value = text; toast(chatErr(err)); }
+  });
+
+  // ---- Study ----
+  function drawStudy(){
+    $("sDecks").textContent = (study.decks || []).length ? (study.decks.length + " decks") : "";
+    const open = (study.tasks || []).filter(t => !t.done).length; $("sTasks").textContent = open ? open + " open" : "";
+    $("sTutor").textContent = tutorOn ? "On" : "";
+  }
+
+  // ---- Browse: Wikipedia inside Quorvyn, websites inside when they allow it, search engines in a new tab ----
+  const ENG_NAMES = { google: "Google", ddg: "DuckDuckGo", bing: "Bing" };
+  let bLastUrl = "";
+  const looksLikeSite = q => !/\s/.test(q) && /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(q);
+  function bShowResults(){ $("bView").classList.remove("on"); $("bRes").hidden = false; $("bWeb").hidden = !$("bWeb").childNodes.length; }
+  async function bSearch(q){
+    $("bView").classList.remove("on"); $("bNote").textContent = "";
+    const web = $("bWeb"); web.innerHTML = ""; web.hidden = false;
+    web.append("Search the whole web (opens a tab):");
+    Object.keys(ENGINES).forEach(k => { const b = el("button", { type: "button" }, ENG_NAMES[k]); b.onclick = () => { sSet("qv-search-eng", k); doSearch(q); }; web.append(b); });
+    const res = $("bRes"); res.hidden = false; res.innerHTML = ""; res.append(el("div", { class: "hempty" }, "Searching Wikipedia…"));
+    try {
+      const d = await (await fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=6&srsearch=" + encodeURIComponent(q))).json();
+      const hits = (d.query && d.query.search) || []; res.innerHTML = "";
+      if (!hits.length) { res.append(el("div", { class: "hempty" }, "No Wikipedia articles found. Try the web search buttons above.")); return; }
+      res.append(el("div", { class: "hempty" }, "From Wikipedia, opens right here:"));
+      hits.forEach(h => {
+        const b = el("button", { type: "button" }), snip = document.createElement("div"); snip.innerHTML = h.snippet || "";
+        b.append(el("b", null, h.title), el("small", null, (snip.textContent || "") + "…")); b.onclick = () => openWiki(h.title); res.append(b);
+      });
+    } catch { res.innerHTML = ""; res.append(el("div", { class: "hempty" }, "Couldn't reach Wikipedia right now. Try the web search buttons above.")); }
+  }
+  async function openWiki(title){
+    const fr = $("bFrame");
+    $("bTitle").textContent = "📖 " + title; bLastUrl = "https://en.wikipedia.org/wiki/" + encodeURIComponent(title.replace(/ /g, "_"));
+    $("bRes").hidden = true; $("bWeb").hidden = true; $("bView").classList.add("on"); $("bNote").textContent = "Wikipedia articles open right inside Quorvyn. Links to other articles open here too.";
+    fr.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox");
+    fr.srcdoc = `<p style="font:15px sans-serif;padding:20px;color:#555">Loading ${esc(title)}…</p>`;
+    try {
+      const html = await (await fetch("https://en.wikipedia.org/api/rest_v1/page/html/" + encodeURIComponent(title.replace(/ /g, "_")))).text();
+      const body = html.replace(/^[\s\S]*?<body[^>]*>/i, "").replace(/<\/body>[\s\S]*$/i, "").replace(/<script[\s\S]*?<\/script>/gi, "");
+      fr.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><base href="https://en.wikipedia.org/wiki/" target="_blank">
+        <style>body{font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;max-width:820px;margin:0 auto;padding:18px 22px;color:#202122}
+        img{max-width:100%;height:auto} table{max-width:100%;overflow-x:auto;display:block;font-size:14px} .infobox{float:right;margin:0 0 12px 16px;max-width:300px;border:1px solid #ddd;padding:6px;background:#f8f9fa}
+        a{color:#3366cc} .mw-editsection,.navbox,.metadata{display:none} h1{font-family:Georgia,serif;font-weight:400}</style></head>
+        <body><h1>${esc(title)}</h1>${body}
+        <script>document.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";
+          var m=h.match(/^\\.\\/([^#?]+)/)||a.href.match(/en\\.wikipedia\\.org\\/wiki\\/([^#?]+)/);
+          if(m&&!/^(File|Special|Help|Category|Template|Wikipedia|Portal|Talk):/i.test(decodeURIComponent(m[1]))){e.preventDefault();parent.postMessage({qvWiki:decodeURIComponent(m[1]).replace(/_/g," ")},"*");}});<\/script></body></html>`;
+    } catch { fr.srcdoc = `<p style="font:15px sans-serif;padding:20px;color:#555">Couldn't load this article. Use “Open in new tab”.</p>`; }
+  }
+  window.addEventListener("message", e => { if (e.data && typeof e.data.qvWiki === "string" && view === "browse") openWiki(e.data.qvWiki.slice(0, 200)); });
+  function openSite(q){
+    const url = /^https?:\/\//i.test(q) ? q : "https://" + q;
+    let host = url; try { host = new URL(url).hostname; } catch {}
+    bLastUrl = url; $("bTitle").textContent = "🌐 " + host;
+    $("bRes").hidden = true; $("bWeb").hidden = true; $("bView").classList.add("on");
+    const fr = $("bFrame"); fr.removeAttribute("srcdoc"); fr.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"); fr.src = url;
+    $("bNote").textContent = "Some websites (like Google, YouTube, Instagram and banks) don't allow being shown inside other apps, so they'll stay blank here. Use “Open in new tab ↗” for those.";
+  }
+  $("bForm").addEventListener("submit", e => { e.preventDefault(); const q = $("bQ").value.trim(); if (!q) return; looksLikeSite(q) ? openSite(q) : bSearch(q); });
+  $("bBack").onclick = () => { $("bFrame").removeAttribute("src"); $("bFrame").srcdoc = ""; bShowResults(); };
+  $("bNewTab").onclick = () => { if (bLastUrl) window.open(bLastUrl, "_blank", "noopener"); };
+
+  // Keep Home and the rail fresh
+  setInterval(() => { drawRailMe(); if (view === "home") drawHome(); }, 4000);
+  window.addEventListener("storage", () => { if (view === "home") drawHome(); });
+  drawRailMe();
+  let startView = "home"; try { startView = localStorage.getItem("qv-view") || "home"; } catch {}
+  setView(["home", "ai", "study", "browse"].includes(startView) ? startView : "home");
 
   statusDot.classList.remove("off"); statusDot.title = "Online";
   updateSend();

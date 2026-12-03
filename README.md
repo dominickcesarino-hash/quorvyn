@@ -42,3 +42,8 @@ A Discord-style chat: a sidebar with **#everyone** (a live public chat for all s
 Safety for #everyone: 5-second slow mode and 500-character messages (enforced by Firebase rules), banned users can't post, nobody can post under someone else's username, 🚩 report, 🚫 block (hides that person on your device), and the admin can delete any message and handle reports in the admin panel.
 #everyone, slow mode and reports need the extra rules at the bottom of `firebase-chat-rules.txt` (with your user ID filled in).
 
+### Midnight design: Home, Chat, AI, Study, Browse
+
+Quorvyn opens on **Home** with a left icon bar (a bottom tab bar on phones): Home (live #general, your to-dos and countdowns, DMs, study decks), Chat (#general, groups, DMs), AI (the assistant), Study (all study tools) and Browse.
+Browse shows Wikipedia articles inside Quorvyn (links between articles stay inside), opens websites inside Quorvyn when the site allows it, and sends web searches to Google, DuckDuckGo or Bing in a new tab. Pages are never routed through Quorvyn's server.
+
